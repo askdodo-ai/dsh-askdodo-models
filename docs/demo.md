@@ -2,7 +2,7 @@
 
 用独立的 DSH 0.4.0-rc.2 试用环境演示：本地安装 → 原生模型设置 → 选型与切换 → 本地诊断 → 重启与卸载。无凭据演示不需要 AskDodo CLI，也不发送模型请求。包的构建方式见 [packaging.md](packaging.md)。
 
-安装示例使用尚未发布的 0.3.0 本地构建文件名，不表示已有公开下载；本页截图和对应界面记录保留的是 2026-12-31 较早的 0.2.1 无真实 Key 演示。此后同日新增的七款服务层直连及另一独立 Desktop 的真实任务，分开记录在[兼容性与 Desktop 验收](compatibility.md)；不要把早期截图当作后续真实请求的证据。
+安装示例使用 0.3.0 源码本地构建的文件名，源码可从 [GitHub 仓库](https://github.com/askdodo-ai/dsh-askdodo-models)获取，按[首次构建步骤](../README.zh.md#取得本地安装包)生成 tgz。本页不提供公开二进制、npm 或 Release 下载。本页截图和对应界面记录保留的是 2026-12-31 较早的 0.2.1 无真实 Key 演示。此后同日新增的七款服务层直连及另一独立 Desktop 的真实任务，分开记录在[兼容性与 Desktop 验收](compatibility.md)，不要把早期截图当作后续真实请求的证据。
 
 当前技术包名为 `dsh-askdodo-models`，显示品牌仍是 AskDodo Models。已有旧 `dsh-askdodo` 时，先切换模型并按 [README 更换旧包](../README.zh.md#更换旧包)，不要并装。历史截图中的旧技术包名不作为当前安装指令。
 

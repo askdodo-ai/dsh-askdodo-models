@@ -1,10 +1,17 @@
 # 构建、本地安装与发布准备
 
-当前源码版本为 **0.3.0 — Unreleased**，采用 [MIT 许可](../LICENSE)。兼容目标为 **DSH 0.4.0-rc.2**，Node.js 要求 `^24.22.3 || >=26.13.1`，SDK peer 固定为 `0.4.0-rc.2`。本页只说明源码构建、本地包安装和维护者发布检查，不提供已发布的 npm 或 Release 下载入口。
+当前源码版本为 **0.3.0 — Unreleased**，采用 [MIT 许可](../LICENSE)。兼容目标为 **DSH 0.4.0-rc.2**，Node.js 要求 `^24.22.3 || >=26.13.1`，SDK peer 固定为 `0.4.0-rc.2`。源码从 GitHub 获取后本地打包安装。目前没有公开二进制、npm、Release 或市场安装入口。
 
 ## 构建与检查
 
-在可信的源码目录运行：
+首次获取源码可匿名运行：
+
+```sh
+git clone https://github.com/askdodo-ai/dsh-askdodo-models.git
+cd dsh-askdodo-models
+```
+
+已有源码时跳过克隆，进入仓库根目录运行：
 
 ```sh
 npm run build
@@ -12,6 +19,7 @@ npm run check
 npm pack --dry-run --ignore-scripts
 mkdir -p dist
 npm pack --ignore-scripts --pack-destination dist
+printf '%s/dist/dsh-askdodo-models-0.3.0.tgz\n' "$PWD"
 ```
 
 构建使用 Node 内置能力，无需先安装依赖。只有开发宿主集成时，才单独使用 `npm install --ignore-scripts` 解析 SDK 开发 peer。`build` 生成 provider patch 和原生诊断客户端，`check` 核对生成物与源码。`pack` 只生成本地文件，不发布。
@@ -89,8 +97,8 @@ Desktop 同样使用其自带命令。启动后比较已安装内容与实际 ta
 - [ ] 核对新仓库/包 `dsh-askdodo-models`、0.3.0 Unreleased 变更、MIT 许可、正式图标字段与 DSH 精确兼容范围。对候选 tarball 记录摘要并检查白名单、生成身份和隐私。
 - [ ] 在全新 profile 安装候选包，核对中英文详情、图标、截图、Running、原生模型和卸载恢复。付费调用只在另行明确授权后进行，记录其真实版本。
 - [ ] 核对仓库可见性、包名控制权、发布身份和实际分发渠道。当前保留 `private: true` 防误发，这与 MIT 许可独立。只有明确批准正式 npm 发布时才调整该开关。
-- [ ] 单独处理 GitHub Social Preview 上传。当前仅准备 `social-preview.png` 文件，未设置预览。GitHub 对私有仓库上传和公开分享有额外条件，按[官方说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)及实际页面操作，不把提交图片当成设置成功。
-- [ ] 只有获准后才变更仓库可见性、创建版本 tag/Release 或发布 npm。将源码、附件、版本和摘要对应起来，再从用户实际可访问的入口核对下载与干净安装。
+- [ ] 在 GitHub 实际页面核对 Social Preview，并从未登录的分享视角检查显示。按[官方说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)及页面条件处理上传，不把提交 `social-preview.png` 文件当成设置已经生效。
+- [ ] 源码公开与版本分发分别处理。创建版本 tag/Release、发布 npm 或市场投稿仍需另行批准。届时将源码、附件、版本和摘要对应起来，再核对实际下载与干净安装。
 - [ ] 投稿前按当日社区规则复核目录草稿。合并、索引可见与实际安装分别确认，不把草稿或许可视为收录结果。
 
-本仓库没有自动发布流程。当前仅完成准备，不执行上述对外动作。投稿文案见 [marketplace.md](marketplace.md)。
+本仓库没有自动发布流程。本阶段只覆盖 GitHub 源码获取与本地包安装，不发布 npm、Release 或市场条目。投稿文案见 [marketplace.md](marketplace.md)。

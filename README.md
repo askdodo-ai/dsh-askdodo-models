@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 Use GLM, Kimi and other **Abliterated (破甲)** models in DeepSeek Harness to **fix code, run commands and write copy**. AskDodo Models adds **7 models, including 5 Abliterated models**, to the native picker. Keep DSH’s input box, project and tool permissions. **No AskDodo CLI is needed.**
 
-**0.3.0 — Unreleased · MIT · DSH 0.4.0-rc.2 · metered AskDodo Credits.** Build from source or use a trusted local tarball. No npm package, public download or marketplace listing is announced here. You cannot install by package name alone.
+**0.3.0 — Unreleased · MIT · DSH 0.4.0-rc.2 · metered AskDodo Credits.** Get the source from GitHub and build a local tarball. There is no public prebuilt binary, npm package, GitHub Release or marketplace installation. You cannot install by package name alone.
 
 The package and active repository are **`dsh-askdodo-models`**. If you use the former `dsh-askdodo`, [replace it first](#replace-the-earlier-package). Do not install both packages together.
 
@@ -12,7 +12,7 @@ The package and active repository are **`dsh-askdodo-models`**. If you use the f
 
 ## Quick start
 
-1. **Get a trusted local `.tgz`.** If you have a source checkout, [build it first](#get-the-local-package).
+1. **Build the local `.tgz` from [GitHub source](#get-the-local-package)**, or use a trusted tarball you already have. Existing source checkouts can skip cloning.
 2. **Skip the official key form on first launch.** If **Get started → Add API Key** opens the DeepSeek form, choose **Set up later** in Desktop, or **Configure later** in versions using that wording. Never enter an AskDodo key there.
 3. **Install in Desktop.** Open **Plugins → Add plugin** and enter an absolute path such as `/Users/you/Downloads/dsh-askdodo-models-0.3.0.tgz`. Replace this example with the file’s actual path on the DSH host. Review the source and version, then choose **Install → Enable now** and check **Running**. Restart only if the host asks.
 4. **Add a dedicated AskDodo key.** Create one in [API Keys](https://askdodo.com/askdodo-api/keys/). Open the lower-left **Account menu → Settings → Models → AskDodo → Edit**, enter it in **API key**, then select **Apply**. The endpoint, protocol and model IDs are already configured.
@@ -30,16 +30,23 @@ A valid answer to your first real task confirms inference. **`/askdodo status` o
 
 **Already have `dsh-askdodo-models-0.3.0.tgz`?** Use the quick-start steps. For remote Web, the absolute path must exist on the DSH host. This is not a browser file upload. Install into the profile you actually launch. Desktop and Web may use different profiles.
 
-**Building from source?** In a trusted checkout of [this repository](https://github.com/askdodo-ai/dsh-askdodo-models), use Node.js `^24.22.3 || >=26.13.1` and run:
+**First source checkout?** The repository can be cloned over HTTPS without GitHub sign-in:
+
+```sh
+git clone https://github.com/askdodo-ai/dsh-askdodo-models.git
+cd dsh-askdodo-models
+```
+
+**Already have the source?** Open its repository root and skip those two commands. With Node.js `^24.22.3 || >=26.13.1`, run the following from that root. The last line prints the complete tarball path on macOS/Linux:
 
 ```sh
 npm run build
 npm run check
 npm pack --ignore-scripts
-pwd
+printf '%s/dsh-askdodo-models-0.3.0.tgz\n' "$PWD"
 ```
 
-The tarball is created in the repository root as `dsh-askdodo-models-0.3.0.tgz`. On macOS/Linux, `pwd` prints that directory’s absolute path. Use it to replace the example path in step 3. Building uses Node built-ins and does not require a dependency install. The optional **DSH CLI** installation path, including Desktop’s bundled command and safe profile initialization, is in [packaging.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md). It does not require an AskDodo CLI.
+Use the printed path in step 3 instead of the Downloads example. Building uses Node built-ins and needs neither a dependency install nor an API key. `npm pack` creates a local file and does not publish it. The optional **DSH CLI** installation path, including Desktop’s bundled command and safe profile initialization, is in [packaging.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md). It does not require an AskDodo CLI.
 
 ## Replace the earlier package
 

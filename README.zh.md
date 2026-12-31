@@ -4,7 +4,7 @@
 
 在 DeepSeek Harness 里选用 **GLM、Kimi 等破甲模型**，直接**改代码、跑命令、写文案**。AskDodo Models 在原生选择器提供 **7 款模型，含 5 款 Abliterated（破甲）**。沿用 DSH 的输入框、项目和工具权限，**无需安装 AskDodo CLI**。
 
-**0.3.0 — Unreleased · MIT · 兼容 DSH 0.4.0-rc.2 · 按 AskDodo Credits 计费。** 本页说明源码构建与本地包安装，尚未宣告 npm 发布、公开下载或市场收录，不能只输入包名安装。
+**0.3.0 — Unreleased · MIT · 兼容 DSH 0.4.0-rc.2 · 按 AskDodo Credits 计费。** 从 GitHub 获取源码后本地打包安装。目前没有公开二进制包、npm 包、GitHub Release 或市场安装入口，不能只输入包名安装。
 
 当前包名与活跃仓库名统一为 **`dsh-askdodo-models`**。若已使用旧包 `dsh-askdodo`，请先按[更换旧包](#更换旧包)操作，不能同时安装两包。
 
@@ -12,7 +12,7 @@
 
 ## 快速开始
 
-1. **取得可信的本地 `.tgz`。** 如果手头只有源码，先[自行打包](#取得本地安装包)。
+1. **从 [GitHub 源码构建本地 `.tgz`](#取得本地安装包)**，或使用已有且来源可信的 tarball。已有源码时跳过克隆。
 2. **首次启动先跳过官方 Key 表单。** 若 **Get started → Add API Key** 打开 DeepSeek 官方表单，Desktop 选择 **Set up later**，部分版本叫 **Configure later**。绝不能在这里填 AskDodo Key。
 3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-models-0.3.0.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
 4. **配置专用 AskDodo Key。** 在 [API Keys](https://askdodo.com/askdodo-api/keys/) 创建后，打开左下角 **Account menu → Settings → Models → AskDodo → Edit**，填入 **API key**，点 **Apply**。地址、协议和型号 ID 已预置。
@@ -30,16 +30,23 @@
 
 **已有 `dsh-askdodo-models-0.3.0.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
 
-**从源码构建？** 在[仓库](https://github.com/askdodo-ai/dsh-askdodo-models)可信副本中，使用 Node.js `^24.22.3 || >=26.13.1`，运行：
+**首次获取源码？** 可通过 HTTPS 匿名克隆，无需登录 GitHub：
+
+```sh
+git clone https://github.com/askdodo-ai/dsh-askdodo-models.git
+cd dsh-askdodo-models
+```
+
+**已经有源码？** 直接进入仓库根目录，跳过上面两条命令。使用 Node.js `^24.22.3 || >=26.13.1`，在该根目录运行下列命令，最后一行会在 macOS/Linux 打印 tgz 的完整路径：
 
 ```sh
 npm run build
 npm run check
 npm pack --ignore-scripts
-pwd
+printf '%s/dsh-askdodo-models-0.3.0.tgz\n' "$PWD"
 ```
 
-生成的 `dsh-askdodo-models-0.3.0.tgz` 就在仓库根目录。macOS/Linux 的 `pwd` 会显示该目录的绝对路径，可据此替换步骤 3 中的示例路径。构建只用 Node 内置能力，无需先安装依赖。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
+将打印的完整路径用于步骤 3，替换 Downloads 示例。构建只用 Node 内置能力，不需要先安装依赖或配置 API Key。`npm pack` 只生成本地文件，不发布。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
 
 ## 更换旧包
 
