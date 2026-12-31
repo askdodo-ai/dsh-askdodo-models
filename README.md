@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 Use AskDodo chat models from the existing DSH model picker for coding and copywriting. The plugin adds an independent AskDodo provider with its endpoint, protocol and model list. Use the same composer, conversation, tools and permission controls.
 
-**0.2.1 is a private local preview for DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. See the [validation record](#validation-record) for the checked scope and results.
+**0.2.2 is a private revision for DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. It corrects local guidance for upstream busy errors; see the [validation record](#validation-record) for the checked scope and prior-version evidence.
 
 **No AskDodo CLI is needed.** Install this package, enter the key in DSH, choose a model and use DSH's existing input box.
 
@@ -20,7 +20,7 @@ For a new profile named `askdodo-lab`, replace the example absolute path below w
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.1.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
 dsh --profile askdodo-lab
 ```
 
@@ -122,7 +122,9 @@ Open **Plugins → Installed → AskDodo → Overview** to read the instructions
 | AskDodo is missing | Check that the package is enabled in the profile you launched and that the DSH version matches. Keep other providers available. |
 | Key is missing, rejected, revoked or expired | Account menu → Settings → Models → AskDodo → Edit → API key → Apply. Check account/model access separately from DSH tool permissions. |
 | Credits or key spending limit | Review both [Usage](https://askdodo.com/askdodo-api/usage/) and [API Keys](https://askdodo.com/askdodo-api/keys/). A generic quota code cannot establish which limit was reached. Adjust the relevant limit or balance, then resume manually. |
-| Rate limit | Follow DSH's wait guidance. Avoid repeated Send; resume manually when appropriate. |
+| Upstream busy or unavailable (structured 503 / `upstream_busy`) | Wait, inspect existing output and files, then continue manually only. Do not replay tools or assume a personal rate limit. |
+| Request throttled (structured 429) | Follow the host's wait guidance; inspect existing output and files before continuing manually. Do not replay tools. |
+| Generic `RATE_LIMIT`, without a specific status/code | The host may mean throttling or temporary upstream load. The plugin keeps this distinction open; wait and inspect prior effects before continuing manually. |
 | Model retired or input unsupported | Keep your draft; remove an attachment, shorten the input or choose another model explicitly. |
 | Stream stopped, timed out or interrupted; tool result uncertain | Inspect partial output, files, the diff and usage before continuing. Do not blindly replay writes or tools; the request may already have incurred a charge. |
 
@@ -138,10 +140,12 @@ Clearing a saved key, uninstalling the package and revoking the key on AskDodo a
 
 ## Validation record
 
-Isolated macOS Desktop checks covered installation and enablement, saving a fictional credential value, restart with seven models, searching Abliterated (5), Full (6) and Limited (1), selecting GLM, `/askdodo status` reporting current 7/7, and switching to Kimi.
+The 0.2.2 revision was verified locally on 2026-12-31 by reviewing the official DSH structured-error path, examining only the existing failure's `code=RATE_LIMIT` and `status=503`, and checking the production classifier's result. Build, generated-content, syntax and local packaging checks were run. No new inference request or end-to-end 503 replay was sent for this revision. The plugin never parses, stores or displays the original error message, headers or body.
+
+Earlier 0.2.1 isolated macOS Desktop checks covered installation and enablement, saving a fictional credential value, restart with seven models, searching Abliterated (5), Full (6) and Limited (1), selecting GLM, `/askdodo status` reporting current 7/7, and switching to Kimi.
 
 A separate DSH 0.4.0-rc.2 environment used a real key through the standard environment variable for **four direct streaming requests, all using GLM 5.3 Flash Abliterated**: two coding requests and two Chinese copywriting requests. In the coding pair, the model first requested a tool, the host performed read-only execution and returned the real TypeError, then the second request produced the zero-initial-value fix suggestion without editing files. The two copywriting turns also passed. These requests were not sent through Desktop. The earlier clean Web coding fix, simulated catalog and interruption recovery remain separate checks. Results do not guarantee every model or future task.
 
 ## Repository material
 
-The private repository contains a [demo walkthrough](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md), [security review](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md), [local packaging notes](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md) and [marketplace submission draft](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md). These repository documents may require access and are not prerequisites for using the installed package. No draft is a publication or listing. Read [SECURITY.md](SECURITY.md) for credential boundaries, dependency-review limits and private reporting.
+The private repository contains a [compatibility and Desktop record](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md), [demo walkthrough](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md), [security review](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md), [local packaging notes](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md) and [marketplace submission draft](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md). These repository documents may require access and are not prerequisites for using the installed package. No draft is a publication or listing. Read [SECURITY.md](SECURITY.md) for credential boundaries, dependency-review limits and private reporting.

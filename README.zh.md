@@ -4,7 +4,7 @@
 
 在 DSH 原有模型选择器中选择 AskDodo 聊天模型，继续编程和写文案。插件新增独立的 AskDodo 提供商，预置地址、协议和模型列表，沿用原输入框、会话、工具与权限控制。
 
-**0.2.1 是面向 DSH 0.4.0-rc.2 的私有本地预览版**，尚未发布到 npm，也未上架 DSH 插件目录。实测范围与结果见文末[验收记录](#验收记录)。
+**0.2.2 是面向 DSH 0.4.0-rc.2 的私有修订版**，尚未发布到 npm，也未上架 DSH 插件目录。本次修正上游繁忙错误的本地指引；验证范围与此前版本的实测见文末[验收记录](#验收记录)。
 
 **无需安装 AskDodo CLI。** 安装此包，在 DSH 配置 Key、选择模型后，直接使用原输入框即可。
 
@@ -20,7 +20,7 @@ CLI 是备选方式。使用该版 DSH 要求的 Node.js `^24.22.3 || >=26.13.1`
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.1.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
 dsh --profile askdodo-lab
 ```
 
@@ -122,7 +122,9 @@ npm pack --ignore-scripts
 | 找不到 AskDodo | 确认在实际启动的 profile 中启用了插件，且 DSH 版本匹配；其他提供商仍可继续使用。 |
 | Key 缺少、被拒绝、撤销或过期 | 左下角 Account menu → Settings → Models → AskDodo → Edit → API key → Apply；分别检查账户/型号权限和 DSH 工具权限。 |
 | Credits 或 Key 额度 | 分别核对[用量](https://askdodo.com/askdodo-api/usage/)和 [API Keys](https://askdodo.com/askdodo-api/keys/)。通用 quota 错误码不能区分二者；调整对应余额或限额后手动继续。 |
-| 限流 | 按 DSH 提示等待，勿反复发送，适时手动继续。 |
+| 上游繁忙或不可用（结构化 503 / `upstream_busy`） | 先等待并检查已有输出和文件，之后仅手动继续；勿重放工具，也不要直接认定是个人限流。 |
+| 请求受限（结构化 429） | 按宿主提示等待，检查已有输出和文件后再手动继续，勿重放工具。 |
+| 只有泛化 `RATE_LIMIT`，没有具体状态或代码 | 可能是请求受限，也可能是上游暂忙；插件不擅自下结论。先等待、检查先前动作，再手动继续。 |
 | 模型下线或输入不兼容 | 保留草稿，移除附件、缩短输入，或手动选择其他模型。 |
 | 流式停止、超时或中断，工具结果不确定 | 先检查部分输出、文件、差异与用量，再决定是否继续；不要直接重放写入或工具，请求可能已经收费。 |
 
@@ -138,10 +140,12 @@ dsh plugin --profile askdodo-lab remove dsh-askdodo
 
 ## 验收记录
 
-隔离 macOS Desktop 已核对安装启用、保存虚构示例值、重启后七款目录、搜索 Abliterated（5）/Full（6）/Limited（1）、选择 GLM、`/askdodo status` 显示 current 7/7，以及切换 Kimi。
+0.2.2 于 2026-12-31 完成本地验证：核对官方 DSH 结构化错误传递代码，只查看既有失败的 `code=RATE_LIMIT`、`status=503`，并人工查看生产分类函数的返回值；运行构建、生成内容一致性、语法和本地打包检查。本次修订未发送新的推理请求，也未执行端到端 503 回放。插件不解析、保存或展示原始错误 message、头或正文。
+
+此前 0.2.1 的隔离 macOS Desktop 已核对安装启用、保存虚构示例值、重启后七款目录、搜索 Abliterated（5）/Full（6）/Limited（1）、选择 GLM、`/askdodo status` 显示 current 7/7，以及切换 Kimi。
 
 另一独立 DSH 0.4.0-rc.2 环境通过标准环境变量使用真实 Key，**共完成四次直连流式请求，均使用 GLM 5.3 Flash Abliterated：两次编程、两次中文文案**。编程部分先由模型请求工具，宿主只读执行并返回真实 TypeError，第二次请求给出以 0 为初值的修复建议，没有修改文件；两轮文案也已通过。这些请求并非从 Desktop 发送。此前干净 Web 的编程修复、模拟目录和中断恢复另有验收；实测结果不保证所有型号或未来任务。
 
 ## 仓库资料
 
-私有仓库另有[演示步骤](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)、[本地打包说明](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)和[市场投稿草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限；它们不是安装包的使用前提，草案也不代表已经发布或收录。凭据边界、依赖审查范围和私下反馈方式见 [SECURITY.md](SECURITY.md)。
+私有仓库另有[兼容性与 Desktop 记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)、[演示步骤](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)、[本地打包说明](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)和[市场投稿草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限；它们不是安装包的使用前提，草案也不代表已经发布或收录。凭据边界、依赖审查范围和私下反馈方式见 [SECURITY.md](SECURITY.md)。
