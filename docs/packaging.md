@@ -1,6 +1,8 @@
 # 构建、本地安装与发布准备
 
-当前源码版本为 **0.3.0 — Unreleased**，采用 [MIT 许可](../LICENSE)。兼容目标为 **DSH 0.4.0-rc.2**，Node.js 要求 `^24.22.3 || >=26.13.1`，SDK peer 固定为 `0.4.0-rc.2`。源码从 GitHub 获取后本地打包安装。目前没有公开二进制、npm、Release 或市场安装入口。
+分发版本为 **0.3.0**，采用 [MIT 许可](../LICENSE)。兼容目标为 **DSH 0.4.0-rc.2**，Node.js 要求 `^24.22.3 || >=26.13.1`，SDK peer 固定为 `0.4.0-rc.2`。首选固定的 [v0.3.0 Release tgz](https://github.com/askdodo-ai/dsh-askdodo-models/releases/download/v0.3.0/dsh-askdodo-models-0.3.0.tgz)，核对 Release 页摘要后本地安装。附件暂不可用时可从源码构建。市场接收状态另行核对。
+
+官方 registry 确认版本可用后，可在原生 Add plugin 或 DSH CLI 使用 `dsh-askdodo-models@0.3.0`。宿主 pnpm 可能实施最短发布时间策略，固定版本仍受该策略约束。等待主机提示的时间，或选用已核对摘要的本地 Release 文件，不降低全局安全设置。
 
 ## 构建与检查
 
@@ -94,11 +96,11 @@ Desktop 同样使用其自带命令。启动后比较已安装内容与实际 ta
 
 ## 发布前清单
 
-- [ ] 核对新仓库/包 `dsh-askdodo-models`、0.3.0 Unreleased 变更、MIT 许可、正式图标字段与 DSH 精确兼容范围。对候选 tarball 记录摘要并检查白名单、生成身份和隐私。
+- [ ] 核对仓库/包 `dsh-askdodo-models`、0.3.0 日期化变更、MIT 许可、正式图标字段与 DSH 精确兼容范围。对 tarball 记录摘要并检查白名单、生成身份和隐私。
 - [ ] 在全新 profile 安装候选包，核对中英文详情、图标、截图、Running、原生模型和卸载恢复。付费调用只在另行明确授权后进行，记录其真实版本。
-- [ ] 核对仓库可见性、包名控制权、发布身份和实际分发渠道。当前保留 `private: true` 防误发，这与 MIT 许可独立。只有明确批准正式 npm 发布时才调整该开关。
+- [ ] 核对仓库、homepage、issues、包名控制权和发布身份。清单已移除 `private: true` 并设置官方公共 `publishConfig.registry`。保持 scripts 只有显式开发命令，不添加 install/publish 生命周期。
 - [ ] 在 GitHub 实际页面核对 Social Preview，并从未登录的分享视角检查显示。按[官方说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)及页面条件处理上传，不把提交 `social-preview.png` 文件当成设置已经生效。
-- [ ] 源码公开与版本分发分别处理。创建版本 tag/Release、发布 npm 或市场投稿仍需另行批准。届时将源码、附件、版本和摘要对应起来，再核对实际下载与干净安装。
+- [ ] 按维护者授权的顺序执行发布，将 tag、源码、Release 附件、npm 精确版本和摘要对应起来。每一步回读实际结果后再推进，不因本地打包成功推断已经上线。
 - [ ] 投稿前按当日社区规则复核目录草稿。合并、索引可见与实际安装分别确认，不把草稿或许可视为收录结果。
 
-本仓库没有自动发布流程。本阶段只覆盖 GitHub 源码获取与本地包安装，不发布 npm、Release 或市场条目。投稿文案见 [marketplace.md](marketplace.md)。
+本仓库没有自动发布流程。发布由维护者显式执行，本地 build/pack 不发布任何内容。目录文案与固定 tag 图标、tarball 字段见 [marketplace.md](marketplace.md)。

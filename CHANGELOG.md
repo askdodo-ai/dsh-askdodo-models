@@ -1,16 +1,16 @@
 # Changelog
 
-No version is represented here as a published npm package or marketplace release.
+Release dates describe the versioned source. Download and registry availability must be checked at their actual endpoints; a changelog entry is not marketplace acceptance.
 
-## 0.3.0 — Unreleased
+## 0.3.0 — 2026-12-31
 
 - Rename the active repository and package to `dsh-askdodo-models`. Generate provider-module and browser/overlay package identity from the manifest while retaining the AskDodo Models brand, provider, row, credential reference and command.
 - Require removal of the former `dsh-askdodo` package before installing the renamed package. Keep rollback artifacts and recheck the same profile; no unconditional automatic migration is claimed.
 - Adopt the MIT License with project contributor attribution.
-- Prepare source/local-tarball onboarding, contribution and private security-reporting guidance.
+- Provide fixed-version Release tarball, source-build and conditional npm installation guidance, contribution notes and private security reporting.
 - Register the package icon through DSH's supported manifest field and include its PNG in the local package.
 - Prepare repository social-preview artwork and a maintainer release checklist. Uploading that image and publishing artifacts remain separate actions.
-- Keep `private: true` to prevent accidental npm publication. No runtime routing, credential, model-selection or permission behavior is changed by this preparation.
+- Remove the npm publication block and explicitly target the official public registry. No publish lifecycle or automatic release workflow is added. Runtime routing, credentials, model selection and permissions remain unchanged.
 
 ## 0.2.2 — 2026-12-31
 

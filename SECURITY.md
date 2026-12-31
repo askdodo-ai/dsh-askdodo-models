@@ -1,6 +1,6 @@
 # Security and private reporting
 
-AskDodo Models targets DSH `0.4.0-rc.2` and is licensed under [MIT](LICENSE). Version `0.3.0` is Unreleased. `private: true` currently prevents accidental npm publication. There is no automatic publishing or install script. Historical compatibility and security checks do not constitute a security warranty.
+AskDodo Models `0.3.0` targets DSH `0.4.0-rc.2` and is licensed under [MIT](LICENSE). The package targets the official public npm registry and has no install or publish lifecycle script or automatic release workflow. Use a versioned source or tarball and verify its checksum. Historical compatibility and security checks do not constitute a security warranty.
 
 This policy and its reporting link apply to the active `dsh-askdodo-models` package and repository.
 

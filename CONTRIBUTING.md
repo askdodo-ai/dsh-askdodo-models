@@ -32,4 +32,4 @@ Update both READMEs for user-facing changes. Keep screenshots redacted and label
 
 ## Releases and license
 
-Changes are contributed under the [MIT License](LICENSE). The `0.3.0` changelog section is **Unreleased**. `private: true` remains a guard against accidental npm publication; it is separate from the MIT license. A maintainer must explicitly authorize any visibility change, tag, Release, npm publication or marketplace submission. Follow the short [release checklist](docs/packaging.md#发布前清单), with no automatic publishing added by a contribution.
+Changes are contributed under the [MIT License](LICENSE). The `0.3.0` changelog is dated 2026-12-31. Record new work separately until a maintainer assigns its release. The manifest explicitly targets the official public registry, but publication is a maintainer action, not a contribution hook. A maintainer must authorize any tag, Release, npm publication or marketplace submission. Follow the [release checklist](docs/packaging.md#发布前清单). Do not add automatic publishing or publish lifecycle scripts.

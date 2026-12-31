@@ -4,7 +4,7 @@
 
 在 DeepSeek Harness 里选用 **GLM、Kimi 等破甲模型**，直接**改代码、跑命令、写文案**。AskDodo Models 在原生选择器提供 **7 款模型，含 5 款 Abliterated（破甲）**。沿用 DSH 的输入框、项目和工具权限，**无需安装 AskDodo CLI**。
 
-**0.3.0 — Unreleased · MIT · 兼容 DSH 0.4.0-rc.2 · 按 AskDodo Credits 计费。** 从 GitHub 获取源码后本地打包安装。目前没有公开二进制包、npm 包、GitHub Release 或市场安装入口，不能只输入包名安装。
+**0.3.0 · MIT · 兼容 DSH 0.4.0-rc.2 · 按 AskDodo Credits 计费。** 优先使用固定的 [v0.3.0 Release 安装包](https://github.com/askdodo-ai/dsh-askdodo-models/releases/download/v0.3.0/dsh-askdodo-models-0.3.0.tgz)本地安装。下方 npm 方式仅在该精确版本可用后使用，版本发布不代表市场已收录。
 
 当前包名与活跃仓库名统一为 **`dsh-askdodo-models`**。若已使用旧包 `dsh-askdodo`，请先按[更换旧包](#更换旧包)操作，不能同时安装两包。
 
@@ -12,7 +12,7 @@
 
 ## 快速开始
 
-1. **从 [GitHub 源码构建本地 `.tgz`](#取得本地安装包)**，或使用已有且来源可信的 tarball。已有源码时跳过克隆。
+1. **下载 [dsh-askdodo-models-0.3.0.tgz](https://github.com/askdodo-ai/dsh-askdodo-models/releases/download/v0.3.0/dsh-askdodo-models-0.3.0.tgz)**，与 Release 页的 SHA-256 核对。附件暂不可用时，先按[源码方式](#取得本地安装包)构建。
 2. **首次启动先跳过官方 Key 表单。** 若 **Get started → Add API Key** 打开 DeepSeek 官方表单，Desktop 选择 **Set up later**，部分版本叫 **Configure later**。绝不能在这里填 AskDodo Key。
 3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-models-0.3.0.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
 4. **配置专用 AskDodo Key。** 在 [API Keys](https://askdodo.com/askdodo-api/keys/) 创建后，打开左下角 **Account menu → Settings → Models → AskDodo → Edit**，填入 **API key**，点 **Apply**。地址、协议和型号 ID 已预置。
@@ -27,6 +27,10 @@
 首次真实任务收到有效回复，才说明推理链路可用。**`/askdodo status` 只显示本地目录与诊断状态**。Key 已保存、型号可见都不是认证测试。尚未配置 Key 时，选择器可能显示 **No models available**。
 
 ## 取得本地安装包
+
+**Release 文件：**[下载 v0.3.0](https://github.com/askdodo-ai/dsh-askdodo-models/releases/download/v0.3.0/dsh-askdodo-models-0.3.0.tgz)，与 Release 页摘要核对后，在 Desktop 安装这个本地文件。如果附件暂不可用，可使用下方源码构建方式。
+
+**npm 备选，仅在发布可用后：**确认[官方 registry 的 0.3.0](https://www.npmjs.com/package/dsh-askdodo-models/v/0.3.0) 可用后，在 **Plugins → Add plugin** 输入固定版本 `dsh-askdodo-models@0.3.0`。不要根据 README 推断已经上线，也不要省略版本。宿主 pnpm 可能因最短发布时间策略暂缓安装新版本，固定版本不会绕过这项规则。按提示等待，或使用已核对摘要的 Release 本地包，不关闭宿主安全校验。
 
 **已有 `dsh-askdodo-models-0.3.0.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
 
@@ -127,7 +131,7 @@ printf '%s/dsh-askdodo-models-0.3.0.tgz\n' "$PWD"
 
 ## 实证与进一步说明
 
-**0.3.0 为 Unreleased。** 本次准备 MIT 许可、品牌与分发文档，不改变 0.2.2 的运行逻辑。以下真实请求证据仍对应各自已验版本。
+**0.3.0** 提供更名后的 MIT 包、品牌与分发说明，路由和凭据行为延续 0.2.2。发布与安装可用性应在实际入口核对，以下真实请求证据仍对应各自已验版本。
 
 下列 0.2.1、0.2.2 记录中的包名为 `dsh-askdodo`，仅作为历史证据保留，不代表更名包已重复执行这些验收。
 
