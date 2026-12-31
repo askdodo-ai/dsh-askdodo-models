@@ -4,6 +4,8 @@ No version is represented here as a published npm package or marketplace release
 
 ## 0.3.0 — Unreleased
 
+- Rename the active repository and package to `dsh-askdodo-models`. Generate provider-module and browser/overlay package identity from the manifest while retaining the AskDodo Models brand, provider, row, credential reference and command.
+- Require removal of the former `dsh-askdodo` package before installing the renamed package. Keep rollback artifacts and recheck the same profile; no unconditional automatic migration is claimed.
 - Adopt the MIT License with project contributor attribution.
 - Prepare source/local-tarball onboarding, contribution and private security-reporting guidance.
 - Register the package icon through DSH's supported manifest field and include its PNG in the local package.
@@ -12,7 +14,7 @@ No version is represented here as a published npm package or marketplace release
 
 ## 0.2.2 — 2026-12-31
 
-Local diagnostic revision:
+Historical `dsh-askdodo` artifact, local diagnostic revision:
 
 - Give structured HTTP 503 and `upstream_busy` failures upstream-busy guidance instead of treating them as a personal rate limit.
 - Keep HTTP 429 distinct and use neutral guidance for generic `RATE_LIMIT` without a specific status.
@@ -21,7 +23,7 @@ Local diagnostic revision:
 
 ## 0.2.1 — 2026-12-31
 
-Validation baseline:
+Historical `dsh-askdodo` artifact, validation baseline:
 
 - Integrate seven reviewed chat models through the native DSH provider, credential form and model picker, with guarded anonymous catalog refresh.
 - Provide optional local diagnostics and explicit viewing of verifiable interrupted ordinary text from the current session.

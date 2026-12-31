@@ -6,13 +6,15 @@
 
 **0.3.0 — Unreleased · MIT · 兼容 DSH 0.4.0-rc.2 · 按 AskDodo Credits 计费。** 本页说明源码构建与本地包安装，尚未宣告 npm 发布、公开下载或市场收录，不能只输入包名安装。
 
-[快速开始](#快速开始) · [取得安装包](#取得本地安装包) · [模型列表](#包内模型) · [使用示例](#编程与文案示例) · [故障恢复](#故障与卸载) · [兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)
+当前包名与活跃仓库名统一为 **`dsh-askdodo-models`**。若已使用旧包 `dsh-askdodo`，请先按[更换旧包](#更换旧包)操作，不能同时安装两包。
+
+[快速开始](#快速开始) · [取得安装包](#取得本地安装包) · [模型列表](#包内模型) · [使用示例](#编程与文案示例) · [故障恢复](#故障与卸载) · [兼容性记录](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/compatibility.md)
 
 ## 快速开始
 
 1. **取得可信的本地 `.tgz`。** 如果手头只有源码，先[自行打包](#取得本地安装包)。
 2. **首次启动先跳过官方 Key 表单。** 若 **Get started → Add API Key** 打开 DeepSeek 官方表单，Desktop 选择 **Set up later**，部分版本叫 **Configure later**。绝不能在这里填 AskDodo Key。
-3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-0.3.0.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
+3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-models-0.3.0.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
 4. **配置专用 AskDodo Key。** 在 [API Keys](https://askdodo.com/askdodo-api/keys/) 创建后，打开左下角 **Account menu → Settings → Models → AskDodo → Edit**，填入 **API key**，点 **Apply**。地址、协议和型号 ID 已预置。
 5. **选模型并发送。** 使用不含敏感信息的新对话。在已有会话切模型，可能把历史发送给新提供商。打开输入框旁的模型菜单，搜索实际英文 **Abliterated、Full 或 Limited**，也可使用 DSH 原生 **`/model`**。选好型号后，先试：
 
@@ -26,9 +28,9 @@
 
 ## 取得本地安装包
 
-**已有 `dsh-askdodo-0.3.0.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
+**已有 `dsh-askdodo-models-0.3.0.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
 
-**从源码构建？** 在[仓库](https://github.com/askdodo-ai/dsh-askdodo)可信副本中，使用 Node.js `^24.22.3 || >=26.13.1`，运行：
+**从源码构建？** 在[仓库](https://github.com/askdodo-ai/dsh-askdodo-models)可信副本中，使用 Node.js `^24.22.3 || >=26.13.1`，运行：
 
 ```sh
 npm run build
@@ -37,7 +39,18 @@ npm pack --ignore-scripts
 pwd
 ```
 
-生成的 `dsh-askdodo-0.3.0.tgz` 就在仓库根目录。macOS/Linux 的 `pwd` 会显示该目录的绝对路径，可据此替换步骤 3 中的示例路径。构建只用 Node 内置能力，无需先安装依赖。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
+生成的 `dsh-askdodo-models-0.3.0.tgz` 就在仓库根目录。macOS/Linux 的 `pwd` 会显示该目录的绝对路径，可据此替换步骤 3 中的示例路径。构建只用 Node 内置能力，无需先安装依赖。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
+
+## 更换旧包
+
+旧 `dsh-askdodo` 仓库保留为私有归档，不再作为活跃安装来源。新旧包共用提供商、配置项标识和凭据引用，不能并装或同时启用。
+
+1. 移除旧包前先切到其他提供商的模型，记录实际 profile，保留旧 tarball、版本和摘要供回退。
+2. 在同一 profile 卸载技术包名为 `dsh-askdodo` 的包。显示名仍叫 AskDodo Models，不能只看标题，要核对包详情。
+3. 安装新的 `dsh-askdodo-models` tarball，重新核对 Running、**Models → AskDodo**、凭据、型号选择和历史会话。使用 Desktop CLI 时，应按打包指南使用该 Desktop 自带命令。
+4. 如需回退，先移除 `dsh-askdodo-models`，再在同一 profile 安装保留的旧包并复核设置。不要叠加两层，也不要把 Key 复制进项目。
+
+提供商 `askdodo-models`、配置项标识 `askdodo-models-provider`、`ASKDODO_MODELS_API_KEY` 与 `/askdodo` 保持不变。这些连续性不等于无条件自动迁移承诺。
 
 ## 编程与文案示例
 
@@ -77,7 +90,7 @@ pwd
 
 插件在启动时及每 30 分钟匿名刷新这些已审阅 ID 的元数据。显示名由本地维护，合法的等级、视觉能力和容量可在已审阅范围内更新。离线或无效响应保留最近有效或包内列表。疑似下线需保守的重复确认，确认后请手动重选，草稿和历史仍由 DSH 保留。
 
-原生型号列表、地址或协议的自定义修改会暂停该路由自动更新，插件保留你的覆盖配置。刷新不写凭据或 profile patch。边界详见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md)。
+原生型号列表、地址或协议的自定义修改会暂停该路由自动更新，插件保留你的覆盖配置。刷新不写凭据或 profile patch。边界详见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/SECURITY.md)。
 
 ## 计费、隐私与权限
 
@@ -109,9 +122,11 @@ pwd
 
 **0.3.0 为 Unreleased。** 本次准备 MIT 许可、品牌与分发文档，不改变 0.2.2 的运行逻辑。以下真实请求证据仍对应各自已验版本。
 
+下列 0.2.1、0.2.2 记录中的包名为 `dsh-askdodo`，仅作为历史证据保留，不代表更名包已重复执行这些验收。
+
 - **0.2.1：**七款各完成一次真实只读工具往返和中文输出，共 14 次直连请求。Desktop 的真实编程与手动简化后的文案使用 DeepSeek V4.1 Flash 1214 Uncensored。总结遇 503 后，使用者选 Continue generating 成功续答。临时验收限制、较早的截断和文案事实性风险均保留在记录中。
 - **0.2.2：**利用既有结构化失败修正本地 503/busy 指引，通过构建、打包检查和全新 profile 安装。没有为此重新执行付费七款验收或端到端 503 回放。
 
-详见[兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)、[GUI 演示](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)和[市场草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。草案不代表已收录。项目采用 [MIT 许可](https://github.com/askdodo-ai/dsh-askdodo/blob/main/LICENSE)，贡献与变更说明见 [CONTRIBUTING.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/CONTRIBUTING.md) 和 [CHANGELOG.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/CHANGELOG.md)。私下反馈与审查限制见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md)。
+详见[兼容性记录](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/compatibility.md)、[GUI 演示](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/demo.md)、[打包指南](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/security-review.md)和[市场草案](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/marketplace.md)。草案不代表已收录。项目采用 [MIT 许可](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/LICENSE)，贡献与变更说明见 [CONTRIBUTING.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/CONTRIBUTING.md) 和 [CHANGELOG.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/CHANGELOG.md)。私下反馈与审查限制见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/SECURITY.md)。
 
 在 DSH 内打开 **Plugins → Installed → AskDodo Models → Overview**，读取的是安装包自带说明，不是仓库最新 README。加载失败时可点 **Retry**。

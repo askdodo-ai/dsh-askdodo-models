@@ -16,12 +16,12 @@ npm pack --ignore-scripts --pack-destination dist
 
 构建使用 Node 内置能力，无需先安装依赖。只有开发宿主集成时，才单独使用 `npm install --ignore-scripts` 解析 SDK 开发 peer。`build` 生成 provider patch 和原生诊断客户端，`check` 核对生成物与源码。`pack` 只生成本地文件，不发布。
 
-候选包为 `dist/dsh-askdodo-0.3.0.tgz`。核对实际清单与摘要：
+候选包为 `dist/dsh-askdodo-models-0.3.0.tgz`。核对实际清单与摘要：
 
 ```sh
-tar -tzf dist/dsh-askdodo-0.3.0.tgz
-tar -xOzf dist/dsh-askdodo-0.3.0.tgz package/package.json
-shasum -a 256 dist/dsh-askdodo-0.3.0.tgz
+tar -tzf dist/dsh-askdodo-models-0.3.0.tgz
+tar -xOzf dist/dsh-askdodo-models-0.3.0.tgz package/package.json
+shasum -a 256 dist/dsh-askdodo-models-0.3.0.tgz
 ```
 
 确认包含 manifest、provider patch、目录快照、源码、预构建客户端、locale、两版 README、LICENSE、CONTRIBUTING.md、SECURITY.md、CHANGELOG.md、原生选择器截图与包图标。不得包含 Key、凭据文件、环境变量文件、个人路径、日志或开发缓存。文件数和摘要以该次实际输出为准，不根据旧包数量推断。
@@ -36,29 +36,44 @@ shasum -a 256 dist/dsh-askdodo-0.3.0.tgz
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.3.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-models-0.3.0.tgz
 dsh --profile askdodo-lab
 ```
 
 Desktop 使用同一官方应用自带的命令。先完整退出目标实例，macOS 的常见入口为：
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/dsh-askdodo-0.3.0.tgz
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/dsh-askdodo-models-0.3.0.tgz
 ```
 
 替换示例路径后，重启同一 Desktop，检查实际版本、Running、原生模型列表、图标与本地诊断。不要通过放宽 engine/peer 约束替代兼容性验证。官方说明见 [DSH CLI](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/README.md) 和 [Desktop 内置命令](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)。
 
 包内已带运行文件，SDK 和共享浏览器模块由兼容宿主提供。离线安装仍需要主机的包管理器可用。其首次下载或其他插件的依赖问题应另行排查，不为此改用户全局 store 或放开整个文件系统。
 
-## 升级与恢复
+## 旧包首次更名替换：不可并装
 
-保留 provider `askdodo-models`、row `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`。升级前记录当前包摘要与目标 profile，保留可恢复的旧 tarball。凭据备份由其拥有者在本地管理，不进入仓库或包。
+旧 `dsh-askdodo` 仓库保留为私有归档。当前仓库、包和候选文件名均为 `dsh-askdodo-models`，不是旧包的同名升级。显示品牌仍是 AskDodo Models，操作前需核对详情中的技术包名。
 
-需要替换版本时，先退出目标实例，再移除旧包并安装明确的新文件：
+先选回其他提供商的模型，记录目标 profile、旧包版本和摘要，保留旧 tarball，再退出目标实例。新旧包共用 provider `askdodo-models`、配置项标识 `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`，因此必须先卸载旧技术包名，不能并装或同时启用。
+
+以下示意同一个独立 Web profile。Desktop 应改用该 Desktop 自带命令及实际 profile：
 
 ```sh
 dsh plugin --profile askdodo-lab remove dsh-askdodo
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.3.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-models-0.3.0.tgz
+```
+
+重启同一 profile，重新核对技术包名、Running、Models → AskDodo、Key 配置、型号选择及历史会话。引用保持不变不代表一定自动迁移成功，不自动复制凭据或改其他 profile。
+
+如需回退，先卸载 `dsh-askdodo-models`，再在同一 profile 安装保留的旧 tarball，重新检查设置。不要把旧包与新包同时放入 bundle 层，也不要为迁移把 Key 写进项目文件。凭据备份由拥有者在本地管理，不进入仓库或包。
+
+## 更名之后：新包同名升级与恢复
+
+已经使用 `dsh-askdodo-models` 时，后续同名版本替换才使用下面的移除命令。先切回其他模型、记录包摘要并退出目标实例：
+
+```sh
+dsh plugin --profile askdodo-lab remove dsh-askdodo-models
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-models-0.3.0.tgz
 ```
 
 Desktop 同样使用其自带命令。启动后比较已安装内容与实际 tarball，不能只信文件名、同一版本号或缓存命中。对外交付使用清晰的版本与摘要。
@@ -67,11 +82,11 @@ Desktop 同样使用其自带命令。启动后比较已安装内容与实际 ta
 
 ## 历史证据
 
-真实七款矩阵和 Desktop 任务属于 0.2.1。0.2.2 包有本地 503 分类复核和全新 profile 无 Key 安装记录，随后文档包还核对了双语正文与相对截图。它们不等于 0.3.0 已重做真实请求。完整版本边界见 [compatibility.md](compatibility.md)，截图保留实际版本。
+真实七款矩阵和 Desktop 任务属于历史旧包 `dsh-askdodo@0.2.1`。旧包 0.2.2 有本地 503 分类复核和全新 profile 无 Key 安装记录，随后文档包还核对了双语正文与相对截图。它们不等于新包 `dsh-askdodo-models@0.3.0` 已重做真实请求。完整版本边界见 [compatibility.md](compatibility.md)，截图与旧包摘要保留实际归属。
 
 ## 发布前清单
 
-- [ ] 核对源码、0.3.0 Unreleased 变更、MIT 许可、正式图标字段与 DSH 精确兼容范围。对候选 tarball 记录摘要并检查白名单和隐私。
+- [ ] 核对新仓库/包 `dsh-askdodo-models`、0.3.0 Unreleased 变更、MIT 许可、正式图标字段与 DSH 精确兼容范围。对候选 tarball 记录摘要并检查白名单、生成身份和隐私。
 - [ ] 在全新 profile 安装候选包，核对中英文详情、图标、截图、Running、原生模型和卸载恢复。付费调用只在另行明确授权后进行，记录其真实版本。
 - [ ] 核对仓库可见性、包名控制权、发布身份和实际分发渠道。当前保留 `private: true` 防误发，这与 MIT 许可独立。只有明确批准正式 npm 发布时才调整该开关。
 - [ ] 单独处理 GitHub Social Preview 上传。当前仅准备 `social-preview.png` 文件，未设置预览。GitHub 对私有仓库上传和公开分享有额外条件，按[官方说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)及实际页面操作，不把提交图片当成设置成功。

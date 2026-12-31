@@ -2,6 +2,8 @@
 
 AskDodo Models adds chat models to DeepSeek Harness's native picker. Contributions should preserve the existing composer, session model choices, credential service and tool permissions. The current target is DSH `0.4.0-rc.2`.
 
+The active package and repository are `dsh-askdodo-models`. The former `dsh-askdodo` is a private archive. Keep active links and generated module IDs aligned with `package.json`; the build derives package identity from that manifest. Follow the README replacement steps instead of co-installing the old and new packages.
+
 ## Propose a change
 
 For a bug, include the plugin and DSH versions, platform, expected behavior and a small fictional reproduction. Keep API keys, account data, prompts, responses, signed URLs, personal paths and raw session logs out of issues and pull requests. Use [SECURITY.md](SECURITY.md) for vulnerabilities.

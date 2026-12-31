@@ -6,13 +6,15 @@ Use GLM, Kimi and other **Abliterated (破甲)** models in DeepSeek Harness to *
 
 **0.3.0 — Unreleased · MIT · DSH 0.4.0-rc.2 · metered AskDodo Credits.** Build from source or use a trusted local tarball. No npm package, public download or marketplace listing is announced here. You cannot install by package name alone.
 
-[Quick start](#quick-start) · [Get the package](#get-the-local-package) · [Models](#included-models) · [Examples](#coding-and-writing-examples) · [Recovery](#errors-and-removal) · [Compatibility](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)
+The package and active repository are **`dsh-askdodo-models`**. If you use the former `dsh-askdodo`, [replace it first](#replace-the-earlier-package). Do not install both packages together.
+
+[Quick start](#quick-start) · [Get the package](#get-the-local-package) · [Models](#included-models) · [Examples](#coding-and-writing-examples) · [Recovery](#errors-and-removal) · [Compatibility](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/compatibility.md)
 
 ## Quick start
 
 1. **Get a trusted local `.tgz`.** If you have a source checkout, [build it first](#get-the-local-package).
 2. **Skip the official key form on first launch.** If **Get started → Add API Key** opens the DeepSeek form, choose **Set up later** in Desktop, or **Configure later** in versions using that wording. Never enter an AskDodo key there.
-3. **Install in Desktop.** Open **Plugins → Add plugin** and enter an absolute path such as `/Users/you/Downloads/dsh-askdodo-0.3.0.tgz`. Replace this example with the file’s actual path on the DSH host. Review the source and version, then choose **Install → Enable now** and check **Running**. Restart only if the host asks.
+3. **Install in Desktop.** Open **Plugins → Add plugin** and enter an absolute path such as `/Users/you/Downloads/dsh-askdodo-models-0.3.0.tgz`. Replace this example with the file’s actual path on the DSH host. Review the source and version, then choose **Install → Enable now** and check **Running**. Restart only if the host asks.
 4. **Add a dedicated AskDodo key.** Create one in [API Keys](https://askdodo.com/askdodo-api/keys/). Open the lower-left **Account menu → Settings → Models → AskDodo → Edit**, enter it in **API key**, then select **Apply**. The endpoint, protocol and model IDs are already configured.
 5. **Choose and send.** Use a new conversation with no sensitive information. Switching models in an existing conversation can send its history to the new provider. Open the model menu beside the composer and search **Abliterated**, **Full** or **Limited**. DSH’s native **`/model`** also opens model selection. Select a model, then try:
 
@@ -26,9 +28,9 @@ A valid answer to your first real task confirms inference. **`/askdodo status` o
 
 ## Get the local package
 
-**Already have `dsh-askdodo-0.3.0.tgz`?** Use the quick-start steps. For remote Web, the absolute path must exist on the DSH host. This is not a browser file upload. Install into the profile you actually launch. Desktop and Web may use different profiles.
+**Already have `dsh-askdodo-models-0.3.0.tgz`?** Use the quick-start steps. For remote Web, the absolute path must exist on the DSH host. This is not a browser file upload. Install into the profile you actually launch. Desktop and Web may use different profiles.
 
-**Building from source?** In a trusted checkout of [this repository](https://github.com/askdodo-ai/dsh-askdodo), use Node.js `^24.22.3 || >=26.13.1` and run:
+**Building from source?** In a trusted checkout of [this repository](https://github.com/askdodo-ai/dsh-askdodo-models), use Node.js `^24.22.3 || >=26.13.1` and run:
 
 ```sh
 npm run build
@@ -37,7 +39,18 @@ npm pack --ignore-scripts
 pwd
 ```
 
-The tarball is created in the repository root as `dsh-askdodo-0.3.0.tgz`. On macOS/Linux, `pwd` prints that directory’s absolute path. Use it to replace the example path in step 3. Building uses Node built-ins and does not require a dependency install. The optional **DSH CLI** installation path, including Desktop’s bundled command and safe profile initialization, is in [packaging.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md). It does not require an AskDodo CLI.
+The tarball is created in the repository root as `dsh-askdodo-models-0.3.0.tgz`. On macOS/Linux, `pwd` prints that directory’s absolute path. Use it to replace the example path in step 3. Building uses Node built-ins and does not require a dependency install. The optional **DSH CLI** installation path, including Desktop’s bundled command and safe profile initialization, is in [packaging.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md). It does not require an AskDodo CLI.
+
+## Replace the earlier package
+
+The old `dsh-askdodo` repository is retained as a private archive. It is not the active install source. Both packages use the same provider, configuration entry ID and credential reference, so they must not be enabled or installed together.
+
+1. Select another provider's model before removing the old package. Record the target profile and retain the old tarball, version and checksum for rollback.
+2. In that same profile, uninstall the package whose technical name is `dsh-askdodo`. The display name remains AskDodo Models, so check the package detail rather than the title alone.
+3. Install the new `dsh-askdodo-models` tarball, then recheck Running, **Models → AskDodo**, credentials, model choice and existing conversations. Desktop CLI users must use the command bundled with that Desktop, as described in the packaging guide.
+4. If rollback is needed, remove `dsh-askdodo-models` before reinstalling the retained old tarball in the same profile. Recheck settings again. Do not combine the two layers or copy keys into project files.
+
+Provider `askdodo-models`, configuration entry ID `askdodo-models-provider`, `ASKDODO_MODELS_API_KEY` and `/askdodo` are unchanged. This continuity is not an unconditional automatic migration promise.
 
 ## Coding and writing examples
 
@@ -77,7 +90,7 @@ The packaged catalog has **6 Full models and 1 Limited model**. Five of the Full
 
 The plugin refreshes anonymous metadata at startup and every 30 minutes, only for these reviewed IDs. Names remain local. Valid levels, image support and capacities can update within reviewed limits. Offline or invalid responses preserve the last accepted or packaged list. Possible removals require conservative repeated confirmation. Confirmed missing models require manual reselection. Drafts and history remain with DSH.
 
-Native model-list, endpoint or protocol edits pause automatic updates for that route. Your overrides are preserved. Refreshes do not write credentials or profile patches. Details are in [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md).
+Native model-list, endpoint or protocol edits pause automatic updates for that route. Your overrides are preserved. Refreshes do not write credentials or profile patches. Details are in [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/SECURITY.md).
 
 ## Costs, privacy and permissions
 
@@ -109,9 +122,11 @@ To remove it, first select another model, then disable or uninstall AskDodo Mode
 
 **0.3.0 is Unreleased.** It prepares MIT licensing, branding and distribution documents without changing the 0.2.2 runtime. The real-request evidence below remains attached to its tested version.
 
+The 0.2.1 and 0.2.2 records below describe artifacts named `dsh-askdodo`. They are retained historical evidence, not a claim that the renamed package has repeated those runs.
+
 - **0.2.1:** all seven models completed one read-only tool round trip and Chinese output, across 14 direct requests. Real Desktop coding and manually simplified copywriting used DeepSeek V4.1 Flash 1214 Uncensored. A summary interrupted by 503 succeeded after the user chose Continue generating. Temporary acceptance limits, earlier truncations and copy factuality risks remain documented.
 - **0.2.2:** corrected local 503/busy guidance using the existing structured failure, passed build/package checks and a fresh-profile installation. This was not a new paid seven-model run or end-to-end 503 replay.
 
-See the [compatibility record](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md), [GUI walkthrough](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md), [packaging guide](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md), [security review](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md) and [marketplace draft](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md). A draft is not a listing. Contributions are covered by the [MIT License](https://github.com/askdodo-ai/dsh-askdodo/blob/main/LICENSE). See [CONTRIBUTING.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/CONTRIBUTING.md) and [CHANGELOG.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/CHANGELOG.md). Private reporting and review limits are in [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md).
+See the [compatibility record](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/compatibility.md), [GUI walkthrough](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/demo.md), [packaging guide](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/packaging.md), [security review](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/security-review.md) and [marketplace draft](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/docs/marketplace.md). A draft is not a listing. Contributions are covered by the [MIT License](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/LICENSE). See [CONTRIBUTING.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/CONTRIBUTING.md) and [CHANGELOG.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/CHANGELOG.md). Private reporting and review limits are in [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo-models/blob/main/SECURITY.md).
 
 Inside DSH, **Plugins → Installed → AskDodo Models → Overview** reads the documents shipped with the installed package, not the latest repository README. Use **Retry** if loading fails.

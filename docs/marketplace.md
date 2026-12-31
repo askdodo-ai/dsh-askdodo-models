@@ -4,9 +4,11 @@
 
 当前源码为 **0.3.0 — Unreleased，MIT**。本页是可供维护者审核的投稿材料，不代表已公开下载、npm 发布或市场收录。安装本地包见 [README](../README.zh.md)，操作与实测边界见 [demo.md](demo.md) 和 [compatibility.md](compatibility.md)。
 
+活跃仓库与包均为 `dsh-askdodo-models`。旧 `dsh-askdodo` 保留私有归档，不使用其 URL 或包名作为新投稿入口，也不建议两包并装。
+
 ## 卡片短句
 
-标题保持 **AskDodo Models**，包名保持 `dsh-askdodo`。DSH 卡片描述是纯文本，不依赖 Markdown 排版。
+标题保持 **AskDodo Models**，包名保持 `dsh-askdodo-models`。DSH 卡片描述是纯文本，不依赖 Markdown 排版。
 
 **中文**：在 DSH 原生选择器中选 Abliterated（破甲）模型，改代码、跑命令、写文案。到「设置 → 模型 → AskDodo」填写 API Key，无需 AskDodo CLI。
 
@@ -16,11 +18,11 @@
 
 ## 社区目录条目草稿
 
-候选文件为 `data/plugins/askdodo-ai__dsh-askdodo.yml`：
+候选文件为 `data/plugins/askdodo-ai__dsh-askdodo-models.yml`：
 
 ```yaml
-url: https://github.com/askdodo-ai/dsh-askdodo
-name: askdodo-ai/dsh-askdodo
+url: https://github.com/askdodo-ai/dsh-askdodo-models
+name: askdodo-ai/dsh-askdodo-models
 category: model
 description:
   en: 'Choose AskDodo Abliterated models in the native DeepSeek Harness picker to edit code, run commands and write copy.'
