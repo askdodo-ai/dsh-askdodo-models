@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 Use AskDodo chat models from the existing DSH model picker for coding and copywriting. The plugin adds an independent AskDodo provider with its endpoint, protocol and model list. Use the same composer, conversation, tools and permission controls.
 
-**0.2.1 is a private local preview for DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. Isolated macOS Desktop checks covered installation and enablement, saving a fictional credential value, restart with seven models, searching Abliterated (5), Full (6) and Limited (1), selecting GLM, `/askdodo status` reporting current 7/7, and switching to Kimi. A separate DSH 0.4.0-rc.2 environment used a real key through the standard environment variable and direct streaming: four coding-diagnosis calls read real files and the TypeError, suggested a zero initial value without editing files, and two copywriting turns passed. These real requests were not sent through Desktop. The earlier clean Web coding fix, simulated catalog and interruption recovery remain separate checks. High-risk automation is not qualified; actual model performance depends on its service, account access and the task.
+**0.2.1 is a private local preview for DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. See the [validation record](#validation-record) for the checked scope and results.
 
 **No AskDodo CLI is needed.** Install this package, enter the key in DSH, choose a model and use DSH's existing input box.
 
@@ -135,6 +135,12 @@ dsh plugin --profile askdodo-lab remove dsh-askdodo
 ```
 
 Clearing a saved key, uninstalling the package and revoking the key on AskDodo are separate actions. Remove or revoke only the credential you intend to retire; other features may share it. Existing providers and conversation history remain under DSH's control.
+
+## Validation record
+
+Isolated macOS Desktop checks covered installation and enablement, saving a fictional credential value, restart with seven models, searching Abliterated (5), Full (6) and Limited (1), selecting GLM, `/askdodo status` reporting current 7/7, and switching to Kimi.
+
+A separate DSH 0.4.0-rc.2 environment used a real key through the standard environment variable for **four direct streaming requests, all using GLM 5.3 Flash Abliterated**: two coding requests and two Chinese copywriting requests. In the coding pair, the model first requested a tool, the host performed read-only execution and returned the real TypeError, then the second request produced the zero-initial-value fix suggestion without editing files. The two copywriting turns also passed. These requests were not sent through Desktop. The earlier clean Web coding fix, simulated catalog and interruption recovery remain separate checks. Results do not guarantee every model or future task.
 
 ## Repository material
 
