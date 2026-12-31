@@ -15,14 +15,14 @@ mkdir -p dist
 npm pack --pack-destination dist
 ```
 
-`build` 生成 provider patch 和原生诊断客户端；`check` 核对生成物与源码。`pack` 只生成本地包，不发布。以当前 `package.json` 版本决定文件名，例如 `dist/dsh-askdodo-0.2.1.tgz`。不要用文件名代替实际包版本核对。
+`build` 生成 provider patch 和原生诊断客户端；`check` 核对生成物与源码。`pack` 只生成本地包，不发布。以当前 `package.json` 版本决定文件名，例如 `dist/dsh-askdodo-0.2.2.tgz`。不要用文件名代替实际包版本核对。
 
 检查 tarball 清单和摘要：
 
 ```sh
-tar -tzf dist/dsh-askdodo-0.2.1.tgz
-tar -xOzf dist/dsh-askdodo-0.2.1.tgz package/package.json
-shasum -a 256 dist/dsh-askdodo-0.2.1.tgz
+tar -tzf dist/dsh-askdodo-0.2.2.tgz
+tar -xOzf dist/dsh-askdodo-0.2.2.tgz package/package.json
+shasum -a 256 dist/dsh-askdodo-0.2.2.tgz
 ```
 
 确认包含 manifest、`cordis.patch.yml`、目录快照、`src/`、预构建的 `lib/client.js`、locale 和两版 README，以及 manifest 声明的其他交付文件。包内不得出现密钥、凭据文件、个人路径、日志或开发环境配置。随包 README 应能独立完成安装与恢复；仓库演示和维护文档不能成为包内安装的必需依赖。
@@ -33,21 +33,21 @@ shasum -a 256 dist/dsh-askdodo-0.2.1.tgz
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.1.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
 dsh --profile askdodo-lab
 ```
 
 Desktop 的 `desktop` profile 由 Electron 管理。先完整退出试用应用，再用**同一 Desktop 安装自带的**命令管理它。macOS 的通常路径为：
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/dsh-askdodo-0.2.1.tgz
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/dsh-askdodo-0.2.2.tgz
 ```
 
 重启同一 Desktop 后核对实际安装版本、插件 Running 状态、原生模型列表和诊断界面。普通 npm CLI 不能代管 Desktop profile；也不能通过放宽 engine 或 peer 限制来替代兼容性验证。官方行为见 [DSH CLI](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/README.md) 与 [Desktop 内置命令说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)。
 
 0.2.1 已在该版 macOS Desktop 核对本地安装、启用、示例值保存、重启、搜索与切换，以及 `/askdodo status`。已安装包的全部十六个文件与对应 tarball 一致；真实界面见[演示截图](demo.md#真实界面)。示例值与可见列表不代表认证或付费推理成功。
 
-上述截图属于 2026-12-31 较早的无真实 Key 界面阶段。同日后续对 SHA-256 以 `a297238b` 开头的最终包进行了七款服务层直连和另一独立 Desktop 的真实任务；完整摘要、人工引导与临时次数/输出限制见 [compatibility.md](compatibility.md)。这些仓库文档更新没有改动该安装包，也不应为了消除验收截断而悄悄替换包内默认参数。
+上述截图属于 2026-12-31 较早的无真实 Key 界面阶段。同日后续对 SHA-256 以 `a297238b` 开头的最终包进行了七款服务层直连和另一独立 Desktop 的真实任务；完整摘要、人工引导与临时次数/输出限制见 [compatibility.md](compatibility.md)。这些历史证据对应 0.2.1，不代表 0.2.2 已重复完成真实请求验收。0.2.2 的结构化 503 诊断修复需要单独构建与干净安装核对；不为消除验收截断而悄悄替换包内默认参数。
 
 包已包含运行文件，没有生产依赖下载或构建脚本；SDK 由兼容的 DSH 提供。离线安装仍要求主机的包管理器可用。第一次下载包管理器本身、或主机其他插件的依赖问题，要与此 tarball 分开处理。受限环境下为 pnpm 设置专用可写缓存、store 和绝对 `XDG_RUNTIME_DIR`，不要改用户的全局 store 或放开整个文件系统。pnpm 的独立锁目录行为见[官方记录](https://github.com/pnpm/pnpm/issues/16390)。
 
@@ -59,7 +59,7 @@ Desktop 的 `desktop` profile 由 Electron 管理。先完整退出试用应用�
 
 ```sh
 dsh plugin --profile askdodo-lab remove dsh-askdodo
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.1.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
 ```
 
 Desktop 同样使用其自带命令。重新启动后核对包版本和文件内容，不能只信同名 `.tgz`、相同版本号或缓存命中提示。开发中若重打同一版本，使用新的本地文件路径，并比较已安装文件与实际 tarball；对外交付应使用清晰的版本与摘要。
