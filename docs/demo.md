@@ -2,6 +2,8 @@
 
 用独立的 DSH 0.4.0-rc.2 试用环境演示：本地安装 → 原生模型设置 → 选型与切换 → 本地诊断 → 重启与卸载。无凭据演示不需要 AskDodo CLI，也不发送模型请求。包的构建方式见 [packaging.md](packaging.md)。
 
+本页操作说明与截图保留的是 2026-12-31 较早的无真实 Key 界面演示。此后同日新增的七款服务层直连及另一独立 Desktop 的真实任务，分开记录在[兼容性与 Desktop 验收](compatibility.md)；不要把早期截图当作后续真实请求的证据。
+
 若独立 Desktop 仍显示已有账号，保持账号状态不动；只做本地界面演示，不发送任务，截图不包含账号区域。
 
 ## 安装并跳过官方 Key
@@ -51,7 +53,7 @@
 
 ## 真实界面
 
-以下为 DSH 0.4.0-rc.2 macOS Desktop 中 AskDodo Models 0.2.1 的原生界面，由未配置真实 AskDodo API Key 的独立演示实例取得并人工检查。图片不含账号、凭据或私人路径，未在该 Desktop 中发送真实推理请求。
+以下为 2026-12-31 较早取得的 DSH 0.4.0-rc.2 macOS Desktop 中 AskDodo Models 0.2.1 原生界面，由未配置真实 AskDodo API Key 的独立演示实例取得并人工检查。图片不含账号、凭据或私人路径，该截图实例未发送真实推理请求。后续真实任务使用另一独立实例，详见[对应记录](compatibility.md#desktop原生真实任务)。
 
 ### 安装并启用
 
@@ -71,6 +73,6 @@
 
 ![AskDodo Models 原生状态弹窗显示 current 和 7/7](images/desktop-status.jpg)
 
-本次还核对了示例值保存和重启后七项保留。真实 Key 的直连流式请求在另一独立 DSH 环境验证，不由这些截图证明；完整验证范围见 [使用说明](../README.zh.md)。
+这次早期界面演示还核对了示例值保存和重启后七项保留。另一独立 DSH 的直连流式验证，以及后续 Desktop 的真实任务，都不由这些截图证明；具体范围和临时输出限制见[兼容性记录](compatibility.md)。
 
-相关材料：[使用说明](../README.zh.md) · [本地打包与恢复](packaging.md) · [目录条目草稿](marketplace.md)。
+相关材料：[使用说明](../README.zh.md) · [兼容性与 Desktop 验收](compatibility.md) · [安全审查](security-review.md) · [本地打包与恢复](packaging.md) · [目录条目草稿](marketplace.md)。
