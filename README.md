@@ -49,7 +49,7 @@ Write coding tasks and copy directly in the normal composer; no AskDodo-specific
 
 The independent provider ID is `askdodo-models`; it also accepts `ASKDODO_MODELS_API_KEY` as a DSH-native environment fallback.
 
-Keep keys out of prompts, project files and issue reports. DSH stores saved keys through its credential service. Only enter a key into a Web host you trust. A saved credential or a visible model list does not confirm inference; only an actual request returning a valid answer does. Installation and saving do not send a paid trial request or check your balance.
+Keep keys out of prompts, project files and issue reports. DSH stores saved keys through its credential service; depending on the host's backend, this may be a plaintext file such as `.credentials.yaml`. Do not add the DSH configuration directory to version control, share credential files or display real keys. Use a trusted host and browser origin. A saved credential or a visible model list does not confirm inference; only an actual request returning a valid answer does. Installation and saving do not send a paid trial request or check your balance.
 
 **Selecting a model also sets DSH's default for new conversations.** Existing conversations that have sent requests retain their recorded model. If you change the model in a conversation, its next request may send existing history, included files and tool results to AskDodo. Switch back afterward if you only intended a trial. Titles, translation, subtasks and automatic review follow DSH's own model settings and may use other providers.
 

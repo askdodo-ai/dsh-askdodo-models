@@ -6,5 +6,10 @@ dist/
 .dsh/
 .credentials/
 credentials.json
+# DSH YAML credentials, suffix backups, and editor swap variants.
+.credentials.yaml*
+.credentials.yml*
+..credentials.yaml*
+..credentials.yml*
 *.key
 *.pem
