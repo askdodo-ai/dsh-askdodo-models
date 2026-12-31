@@ -14,11 +14,11 @@
 
 CLI 是备选方式。使用该版 DSH 要求的 Node.js `^24.22.3 || >=26.13.1`，并先安装 DSH CLI。
 
-如果尚无同名的 `askdodo-lab` profile，在收到的 tarball 所在目录执行以下命令。第一条用于初始化 Web profile；已有同名 profile 时跳过，避免重置：
+如果尚无同名的 `askdodo-lab` profile，将下面的示例绝对路径替换为 tarball 在 DSH 宿主上的实际路径，再执行命令。第一条用于初始化 Web profile；已有同名 profile 时跳过，避免重置：
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add ./dsh-askdodo-0.1.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.1.0.tgz
 dsh --profile askdodo-lab
 ```
 

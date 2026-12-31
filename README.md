@@ -14,11 +14,11 @@ Use a separate profile to try it; Desktop and Web may use different profiles. In
 
 The CLI is an alternative. Use Node.js `^24.22.3 || >=26.13.1`, as required by this DSH version, and an installed DSH CLI.
 
-For a new profile named `askdodo-lab`, run the following from the directory containing the supplied tarball. The first command initializes a Web profile; use it only when no profile with that name exists. If you have already created it, skip the first command:
+For a new profile named `askdodo-lab`, replace the example absolute path below with the tarball's actual path on the DSH host. The first command initializes a Web profile; use it only when no profile with that name exists. If you have already created it, skip the first command:
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add ./dsh-askdodo-0.1.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.1.0.tgz
 dsh --profile askdodo-lab
 ```
 
