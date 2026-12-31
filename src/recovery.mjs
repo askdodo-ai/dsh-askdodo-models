@@ -1,5 +1,5 @@
 const GROUPS = {
-  MISSING_CREDENTIAL: 'key', INVALID_CREDENTIAL: 'key', AUTH: 'key', HTTP_401: 'key', HTTP_403: 'access',
+  MISSING_CREDENTIAL: 'key', INVALID_CREDENTIAL: 'key', AUTH: 'auth', HTTP_401: 'key', HTTP_403: 'access',
   QUOTA: 'quota', ACCOUNT_QUOTA: 'quota', HTTP_402: 'quota',
   RATE_LIMIT: 'rate', HTTP_429: 'rate',
   STREAM_CLOSED: 'interrupted', TRANSPORT: 'interrupted', TIMEOUT: 'interrupted', ABORTED: 'interrupted',
@@ -26,11 +26,16 @@ export function failureCategory(error) {
   if (codes.includes('api_key_spend_limit_exceeded')) return 'key-limit';
   if (codes.includes('daily_limit_exceeded')) return 'key-limit';
   if (codes.includes('insufficient_credits')) return 'balance';
+  // pi-ai may wrap 401/403 alike as AUTH. A structured HTTP status is more specific.
+  for (const status of ['HTTP_401', 'HTTP_403', 'HTTP_402', 'HTTP_429']) {
+    if (codes.includes(status)) return GROUPS[status];
+  }
   for (const code of codes) if (Object.hasOwn(GROUPS, code)) return GROUPS[code];
   return 'unknown';
 }
 
 export const RECOVERY = Object.freeze({
+  auth: 'Authentication/access failed: check the AskDodo key and account/model permissions in Settings → Models → AskDodo. / 认证或访问失败：在 AskDodo 模型设置核对 Key，并检查账户和型号权限。',
   key: 'Key missing/rejected: Account menu → Settings → Models → AskDodo → Edit → API key → Apply. Check the key belongs to AskDodo. / 密钥缺失或被拒绝：在 AskDodo 模型设置中更换 Key 并 Apply，勿填到 DeepSeek 官方表单。',
   access: 'Access denied: check AskDodo key/model access; DSH tool permission is separate. / 访问被拒绝：检查 AskDodo Key 和型号权限，DSH 工具权限需另行核对。',
   quota: 'Quota/billing: check both account Credits at https://askdodo.com/askdodo-api/usage/ and key limits at https://askdodo.com/askdodo-api/keys/. The available error code does not distinguish them. Resume manually. / 额度或余额：分别检查账户 Credits 和 Key 限额；现有错误码无法区分，请核对后手动继续。',

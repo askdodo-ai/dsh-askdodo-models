@@ -19,7 +19,7 @@ export function selectModels(response, ids = MODEL_IDS) {
     const model = matches[0];
     const metadata = model.dodo;
     if (!model.name || typeof model.name !== 'string') throw new Error(`Missing name: ${id}`);
-    if (!metadata?.protocols?.includes('chat_completions') || metadata.tools !== true) {
+    if (!Array.isArray(metadata?.protocols) || !metadata.protocols.includes('chat_completions') || metadata.tools !== true) {
       throw new Error(`Chat Completions and tool support required: ${id}`);
     }
     if (typeof metadata.vision !== 'boolean') throw new Error(`Missing vision declaration: ${id}`);
