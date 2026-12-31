@@ -2,14 +2,16 @@
 
 用独立的 DSH 0.4.0-rc.2 试用环境演示：本地安装 → 原生模型设置 → 选型与切换 → 本地诊断 → 重启与卸载。无凭据演示不需要 AskDodo CLI，也不发送模型请求。包的构建方式见 [packaging.md](packaging.md)。
 
-安装示例使用 0.2.2 文件名；本页截图和对应界面记录保留的是 2026-12-31 较早的 0.2.1 无真实 Key 演示。此后同日新增的七款服务层直连及另一独立 Desktop 的真实任务，分开记录在[兼容性与 Desktop 验收](compatibility.md)；不要把早期截图当作后续真实请求的证据。
+安装示例使用尚未发布的 0.3.0 本地构建文件名，不表示已有公开下载；本页截图和对应界面记录保留的是 2026-12-31 较早的 0.2.1 无真实 Key 演示。此后同日新增的七款服务层直连及另一独立 Desktop 的真实任务，分开记录在[兼容性与 Desktop 验收](compatibility.md)；不要把早期截图当作后续真实请求的证据。
 
 若独立 Desktop 仍显示已有账号，保持账号状态不动；只做本地界面演示，不发送任务，截图不包含账号区域。
 
 ## 安装并跳过官方 Key
 
+先从可信源码按[打包指南](packaging.md)生成本地包，或使用来源已核对的现有 tarball。本页不提供已发布的 npm 安装命令。
+
 1. 打开全新的 DSH 试用实例。首次向导如显示 **Get started → Add API Key**，选择 **Set up later**（某些版本显示 **Configure later**）。这是 DeepSeek 官方表单，不在这里填写 AskDodo Key。
-2. 打开 **Plugins → Add plugin**，填写运行 DSH 的主机上本地包的绝对路径，例如 `/absolute/path/dsh-askdodo-0.2.2.tgz`。
+2. 打开 **Plugins → Add plugin**，填写运行 DSH 的主机上本地包的绝对路径，例如 `/absolute/path/dsh-askdodo-0.3.0.tgz`。
 3. 核对包名和版本，选择 **Install → Enable now**；在已安装插件中确认启用状态，并打开 Overview 阅读随包说明。若主机要求重启，先按提示重启。
 
 ## 无真实凭据的选型演示

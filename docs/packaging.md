@@ -1,77 +1,81 @@
-# 本地包构建与维护
+# 构建、本地安装与发布准备
 
-AskDodo Models 当前使用本地 `.tgz` 交付。兼容目标为 **DSH 0.4.0-rc.2**；CLI 构建环境需要 Node.js `^24.22.3 || >=26.13.1`，官方 SDK peer 版本为 `0.4.0-rc.2`。Desktop 使用该应用自带的运行时和插件管理命令。
+当前源码版本为 **0.3.0 — Unreleased**，采用 [MIT 许可](../LICENSE)。兼容目标为 **DSH 0.4.0-rc.2**，Node.js 要求 `^24.22.3 || >=26.13.1`，SDK peer 固定为 `0.4.0-rc.2`。本页只说明源码构建、本地包安装和维护者发布检查，不提供已发布的 npm 或 Release 下载入口。
 
-## 构建和检查包
+## 构建与检查
 
-在可信的源码目录、符合版本要求的 Node.js 环境运行：
+在可信的源码目录运行：
 
 ```sh
-npm install --ignore-scripts
 npm run build
 npm run check
-npm pack --dry-run
+npm pack --dry-run --ignore-scripts
 mkdir -p dist
-npm pack --pack-destination dist
+npm pack --ignore-scripts --pack-destination dist
 ```
 
-`build` 生成 provider patch 和原生诊断客户端；`check` 核对生成物与源码。`pack` 只生成本地包，不发布。以当前 `package.json` 版本决定文件名，例如 `dist/dsh-askdodo-0.2.2.tgz`。不要用文件名代替实际包版本核对。
+构建使用 Node 内置能力，无需先安装依赖。只有开发宿主集成时，才单独使用 `npm install --ignore-scripts` 解析 SDK 开发 peer。`build` 生成 provider patch 和原生诊断客户端，`check` 核对生成物与源码。`pack` 只生成本地文件，不发布。
 
-检查 tarball 清单和摘要：
+候选包为 `dist/dsh-askdodo-0.3.0.tgz`。核对实际清单与摘要：
 
 ```sh
-tar -tzf dist/dsh-askdodo-0.2.2.tgz
-tar -xOzf dist/dsh-askdodo-0.2.2.tgz package/package.json
-shasum -a 256 dist/dsh-askdodo-0.2.2.tgz
+tar -tzf dist/dsh-askdodo-0.3.0.tgz
+tar -xOzf dist/dsh-askdodo-0.3.0.tgz package/package.json
+shasum -a 256 dist/dsh-askdodo-0.3.0.tgz
 ```
 
-确认包含 manifest、`cordis.patch.yml`、目录快照、`src/`、预构建的 `lib/client.js`、locale 和两版 README，以及 manifest 声明的其他交付文件。包内不得出现密钥、凭据文件、个人路径、日志或开发环境配置。随包 README 应能独立完成安装与恢复；仓库演示和维护文档不能成为包内安装的必需依赖。
+确认包含 manifest、provider patch、目录快照、源码、预构建客户端、locale、两版 README、LICENSE、CONTRIBUTING.md、SECURITY.md、CHANGELOG.md、原生选择器截图与包图标。不得包含 Key、凭据文件、环境变量文件、个人路径、日志或开发缓存。文件数和摘要以该次实际输出为准，不根据旧包数量推断。
+
+插件图标通过正式根字段 `icon: ./docs/images/askdodo-models.png` 注册，必须留在包内，PNG 原始体积不得超过 DSH 的 256 KiB 限制。`docs/images/desktop-models.jpg` 用于两版 README 的相对图片。`docs/images/social-preview.png` 是仓库社交预览素材，不进入运行包，也不会因提交文件而自动成为 GitHub 设置。
 
 ## 安装到正确的 profile
 
-首选 [GUI 安装演示](demo.md)。本地路径必须属于运行 DSH 的那台主机。CLI 可在新建的 Web 试用 profile 中安装；第一条仅适用于尚不存在的 profile：
+首选 [GUI 安装步骤](demo.md)。本地路径必须属于运行 DSH 的那台主机，且应安装到实际启动的 profile。Desktop 与 Web 的 profile 不可混为一份。
+
+独立 Web 试用的 CLI 备选如下。第一条只用于尚不存在的同名 profile，已有时跳过：
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.3.0.tgz
 dsh --profile askdodo-lab
 ```
 
-Desktop 的 `desktop` profile 由 Electron 管理。先完整退出试用应用，再用**同一 Desktop 安装自带的**命令管理它。macOS 的通常路径为：
+Desktop 使用同一官方应用自带的命令。先完整退出目标实例，macOS 的常见入口为：
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/dsh-askdodo-0.2.2.tgz
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/dsh-askdodo-0.3.0.tgz
 ```
 
-重启同一 Desktop 后核对实际安装版本、插件 Running 状态、原生模型列表和诊断界面。普通 npm CLI 不能代管 Desktop profile；也不能通过放宽 engine 或 peer 限制来替代兼容性验证。官方行为见 [DSH CLI](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/README.md) 与 [Desktop 内置命令说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)。
+替换示例路径后，重启同一 Desktop，检查实际版本、Running、原生模型列表、图标与本地诊断。不要通过放宽 engine/peer 约束替代兼容性验证。官方说明见 [DSH CLI](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/README.md) 和 [Desktop 内置命令](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)。
 
-0.2.1 已在该版 macOS Desktop 核对本地安装、启用、示例值保存、重启、搜索与切换，以及 `/askdodo status`。已安装包的全部十六个文件与对应 tarball 一致；真实界面见[演示截图](demo.md#真实界面)。示例值与可见列表不代表认证或付费推理成功。
+包内已带运行文件，SDK 和共享浏览器模块由兼容宿主提供。离线安装仍需要主机的包管理器可用。其首次下载或其他插件的依赖问题应另行排查，不为此改用户全局 store 或放开整个文件系统。
 
-上述截图属于 2026-12-31 较早的无真实 Key 界面阶段。同日后续对 SHA-256 以 `a297238b` 开头的最终包进行了七款服务层直连和另一独立 Desktop 的真实任务；完整摘要、人工引导与临时次数/输出限制见 [compatibility.md](compatibility.md)。这些历史证据对应 0.2.1，不代表 0.2.2 已重复完成真实请求验收。此前的 0.2.2 诊断修复包已通过单独构建检查，并由 DSH 0.4.0-rc.2 Desktop 内置 CLI 在全新空 profile 完成无 Key 安装。当时十六个安装文件与该 tarball 和对应源码逐字一致，未再次发送付费请求。这是该修复包的历史验收记录。
+## 升级与恢复
 
-本次文档更新保持版本 0.2.2，另将唯一的 `docs/images/desktop-models.jpg` 加入 `files`，供随包 README 显示原生选择器截图。新清单包含这张图。文件数和摘要以本次 `pack` 输出为准，并与实际安装文件核对。
+保留 provider `askdodo-models`、row `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`。升级前记录当前包摘要与目标 profile，保留可恢复的旧 tarball。凭据备份由其拥有者在本地管理，不进入仓库或包。
 
-包已包含运行文件，没有生产依赖下载或构建脚本；SDK 由兼容的 DSH 提供。离线安装仍要求主机的包管理器可用。第一次下载包管理器本身、或主机其他插件的依赖问题，要与此 tarball 分开处理。受限环境下为 pnpm 设置专用可写缓存、store 和绝对 `XDG_RUNTIME_DIR`，不要改用户的全局 store 或放开整个文件系统。pnpm 的独立锁目录行为见[官方记录](https://github.com/pnpm/pnpm/issues/16390)。
-
-## 升级、核对和恢复
-
-升级保留 provider `askdodo-models`、row `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`。先记录当前包摘要与 profile，保留可恢复的旧 tarball；凭据备份由其拥有者在本地管理，不能进入仓库或安装包。
-
-需要替换本地版本时，先退出对应试用实例，再卸载旧包并安装明确的本地新包：
+需要替换版本时，先退出目标实例，再移除旧包并安装明确的新文件：
 
 ```sh
 dsh plugin --profile askdodo-lab remove dsh-askdodo
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.3.0.tgz
 ```
 
-Desktop 同样使用其自带命令。重新启动后核对包版本和文件内容，不能只信同名 `.tgz`、相同版本号或缓存命中提示。开发中若重打同一版本，使用新的本地文件路径，并比较已安装文件与实际 tarball；对外交付应使用清晰的版本与摘要。
+Desktop 同样使用其自带命令。启动后比较已安装内容与实际 tarball，不能只信文件名、同一版本号或缓存命中。对外交付使用清晰的版本与摘要。
 
-安装失败时先保留主机给出的错误与脱敏日志，确认 profile 的 manifest、lockfile、原 provider 和凭据未被意外改写。纠正缺失文件、权限或兼容版本后再试；需要回退时安装原来那份已核对的 tarball。启动失败与包下载成功是不同结果，不要把安装成功等同于运行成功，也不要为恢复重复发送模型任务。
+安装失败时保留脱敏错误，核对 profile manifest、lockfile、原提供商和凭据未被意外改写。修正文件、权限或兼容问题后再试，必要时安装已核对的旧包。不要为了恢复反复发送模型任务。卸载前先选回其他模型；卸载、清除本地 Key 和远端撤销是不同动作。
 
-卸载前在原生选择器切回其他模型。卸载、清除本地 Key 和在 AskDodo 撤销 Key 是独立操作；保留其他 provider 与会话记录。完整说明见 [README](../README.zh.md)。
+## 历史证据
 
-## 未来公开分发
+真实七款矩阵和 Desktop 任务属于 0.2.1。0.2.2 包有本地 503 分类复核和全新 profile 无 Key 安装记录，随后文档包还核对了双语正文与相对截图。它们不等于 0.3.0 已重做真实请求。完整版本边界见 [compatibility.md](compatibility.md)，截图保留实际版本。
 
-当前 manifest 为 `private: true`、`UNLICENSED`。公开或发布前，由维护者确认分发授权、许可、npm 包名或 scope 的控制权、发布身份和版本；补齐准确的 repository、主页、问题反馈、兼容版本、入口、files 与使用说明，并重新检查最终 tarball。
+## 发布前清单
 
-推送私有 GitHub 仓库不会自动取得 npm、GitHub Release 或第三方目录的公开分发授权。取得明确批准后再另行安排发布；本文只提供本地构建、安装和恢复步骤。目录条目草稿见 [marketplace.md](marketplace.md)。
+- [ ] 核对源码、0.3.0 Unreleased 变更、MIT 许可、正式图标字段与 DSH 精确兼容范围。对候选 tarball 记录摘要并检查白名单和隐私。
+- [ ] 在全新 profile 安装候选包，核对中英文详情、图标、截图、Running、原生模型和卸载恢复。付费调用只在另行明确授权后进行，记录其真实版本。
+- [ ] 核对仓库可见性、包名控制权、发布身份和实际分发渠道。当前保留 `private: true` 防误发，这与 MIT 许可独立。只有明确批准正式 npm 发布时才调整该开关。
+- [ ] 单独处理 GitHub Social Preview 上传。当前仅准备 `social-preview.png` 文件，未设置预览。GitHub 对私有仓库上传和公开分享有额外条件，按[官方说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)及实际页面操作，不把提交图片当成设置成功。
+- [ ] 只有获准后才变更仓库可见性、创建版本 tag/Release 或发布 npm。将源码、附件、版本和摘要对应起来，再从用户实际可访问的入口核对下载与干净安装。
+- [ ] 投稿前按当日社区规则复核目录草稿。合并、索引可见与实际安装分别确认，不把草稿或许可视为收录结果。
+
+本仓库没有自动发布流程。当前仅完成准备，不执行上述对外动作。投稿文案见 [marketplace.md](marketplace.md)。

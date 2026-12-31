@@ -4,15 +4,15 @@
 
 在 DeepSeek Harness 里选用 **GLM、Kimi 等破甲模型**，直接**改代码、跑命令、写文案**。AskDodo Models 在原生选择器提供 **7 款模型，含 5 款 Abliterated（破甲）**。沿用 DSH 的输入框、项目和工具权限，**无需安装 AskDodo CLI**。
 
-**0.2.2 · 兼容 DSH 0.4.0-rc.2 · 私有本地包 · 按 AskDodo Credits 计费。** 当前未发布到 npm，也未上架插件市场，不能只输入包名安装。
+**0.3.0 — Unreleased · MIT · 兼容 DSH 0.4.0-rc.2 · 按 AskDodo Credits 计费。** 本页说明源码构建与本地包安装，尚未宣告 npm 发布、公开下载或市场收录，不能只输入包名安装。
 
 [快速开始](#快速开始) · [取得安装包](#取得本地安装包) · [模型列表](#包内模型) · [使用示例](#编程与文案示例) · [故障恢复](#故障与卸载) · [兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)
 
 ## 快速开始
 
-1. **取得可信的本地 `.tgz`。** 如果只有私有源码访问权限，先[自行打包](#取得本地安装包)。
+1. **取得可信的本地 `.tgz`。** 如果手头只有源码，先[自行打包](#取得本地安装包)。
 2. **首次启动先跳过官方 Key 表单。** 若 **Get started → Add API Key** 打开 DeepSeek 官方表单，Desktop 选择 **Set up later**，部分版本叫 **Configure later**。绝不能在这里填 AskDodo Key。
-3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-0.2.2.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
+3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-0.3.0.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
 4. **配置专用 AskDodo Key。** 在 [API Keys](https://askdodo.com/askdodo-api/keys/) 创建后，打开左下角 **Account menu → Settings → Models → AskDodo → Edit**，填入 **API key**，点 **Apply**。地址、协议和型号 ID 已预置。
 5. **选模型并发送。** 使用不含敏感信息的新对话。在已有会话切模型，可能把历史发送给新提供商。打开输入框旁的模型菜单，搜索实际英文 **Abliterated、Full 或 Limited**，也可使用 DSH 原生 **`/model`**。选好型号后，先试：
 
@@ -26,9 +26,9 @@
 
 ## 取得本地安装包
 
-**已有 `dsh-askdodo-0.2.2.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
+**已有 `dsh-askdodo-0.3.0.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
 
-**只有私有源码？** 在有权限访问的[仓库](https://github.com/askdodo-ai/dsh-askdodo)可信副本中，使用 Node.js `^24.22.3 || >=26.13.1`，运行：
+**从源码构建？** 在[仓库](https://github.com/askdodo-ai/dsh-askdodo)可信副本中，使用 Node.js `^24.22.3 || >=26.13.1`，运行：
 
 ```sh
 npm run build
@@ -37,7 +37,7 @@ npm pack --ignore-scripts
 pwd
 ```
 
-生成的 `dsh-askdodo-0.2.2.tgz` 就在仓库根目录。macOS/Linux 的 `pwd` 会显示该目录的绝对路径，可据此替换步骤 3 中的示例路径。构建只用 Node 内置能力，无需先安装依赖。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
+生成的 `dsh-askdodo-0.3.0.tgz` 就在仓库根目录。macOS/Linux 的 `pwd` 会显示该目录的绝对路径，可据此替换步骤 3 中的示例路径。构建只用 Node 内置能力，无需先安装依赖。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
 
 ## 编程与文案示例
 
@@ -107,9 +107,11 @@ pwd
 
 ## 实证与进一步说明
 
+**0.3.0 为 Unreleased。** 本次准备 MIT 许可、品牌与分发文档，不改变 0.2.2 的运行逻辑。以下真实请求证据仍对应各自已验版本。
+
 - **0.2.1：**七款各完成一次真实只读工具往返和中文输出，共 14 次直连请求。Desktop 的真实编程与手动简化后的文案使用 DeepSeek V4.1 Flash 1214 Uncensored。总结遇 503 后，使用者选 Continue generating 成功续答。临时验收限制、较早的截断和文案事实性风险均保留在记录中。
 - **0.2.2：**利用既有结构化失败修正本地 503/busy 指引，通过构建、打包检查和全新 profile 安装。没有为此重新执行付费七款验收或端到端 503 回放。
 
-详见[兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)、[GUI 演示](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)和[市场草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限，草案不代表已收录。私下反馈与审查限制见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md)。
+详见[兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)、[GUI 演示](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)和[市场草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。草案不代表已收录。项目采用 [MIT 许可](https://github.com/askdodo-ai/dsh-askdodo/blob/main/LICENSE)，贡献与变更说明见 [CONTRIBUTING.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/CONTRIBUTING.md) 和 [CHANGELOG.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/CHANGELOG.md)。私下反馈与审查限制见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md)。
 
 在 DSH 内打开 **Plugins → Installed → AskDodo Models → Overview**，读取的是安装包自带说明，不是仓库最新 README。加载失败时可点 **Retry**。
