@@ -6,9 +6,10 @@
   "type": "module",
   "main": "./src/index.mjs",
   "license": "UNLICENSED",
-  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "scripts", "README.md", "README.zh.md"],
+  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md"],
   "exports": {
     ".": "./src/index.mjs",
+    "./client": "./lib/client.js",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
     "./catalog.json": "./catalog.json"
@@ -22,5 +23,15 @@
     "catalog:refresh": "node scripts/refresh-catalog.mjs"
   },
   "keywords": ["dsh-plugin", "deepseek-harness", "askdodo", "models"],
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
 }

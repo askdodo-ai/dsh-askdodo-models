@@ -93,9 +93,9 @@ export function apply(ctx, config) {
 
   const status = () => [
     `AskDodo Models: ${automatic() ? state : 'paused-user-config'}`,
-    `Catalog: ${current.models.length}/7; checked: ${lastChecked ?? 'not yet'}; accepted: ${lastSuccess ?? baseline.retrievedAt}`,
-    'Public metadata only; no key/account/balance/inference probe. / 仅公开元数据，不验证 Key、余额或推理。',
-    automatic() ? 'Refresh: at startup and every 30 minutes. Offline/invalid lists keep the last accepted or bundled list. / 启动及每30分钟刷新，异常保留最近有效或包内目录。'
+    `Models / 型号: ${current.models.length}/7 · Updated / 有效时间: ${lastSuccess ?? baseline.retrievedAt}`,
+    'Anonymous metadata only / 仅匿名目录，不验证 Key 或余额。',
+    automatic() ? (state === 'offline-or-invalid' ? 'Offline or invalid response; previous list retained. / 离线或目录异常，已保留有效列表。' : `Refresh / 刷新: startup + 30 min · ${lastChecked ?? 'pending / 等待中'}`)
       : 'Automatic updates paused for your model/endpoint/protocol overrides; your native settings are unchanged. / 检测到自定义型号、地址或协议，已暂停自动更新并保留原生配置。',
     pending ? 'Possible removal awaits a second complete changed-revision catalog after five minutes; current choices are retained. / 疑似下线等待至少五分钟后的第二份完整新版本目录确认，暂保留当前选项。' : '',
     retired.length ? `Confirmed absent: ${retired.join(', ')}. Keep drafts and select another model manually. / 已确认目录缺失，请保留草稿并手选其他型号。` : '',
@@ -116,8 +116,8 @@ export function apply(ctx, config) {
           if (action === 'refresh') await refresh(signal);
           const failure = failures.get(agent);
           const guidance = failure ? `Last local failure / 本会话最近故障: ${failure.category} (${failure.at})\n${RECOVERY[failure.category]}`
-            : 'No AskDodo failure category recorded in this live session. / 本次运行尚未记录本会话 AskDodo 故障分类。';
-          return { kind: 'success', text: `${status()}\n\n${guidance}\n\n${action === 'help' ? Object.values(RECOVERY).join('\n\n') : 'Use /askdodo help for all recovery guidance; /askdodo refresh only reads the public catalog. / help 查看恢复指引，refresh 仅刷新公开目录。'}` };
+            : 'No recorded failure in this live session. / 本会话尚无故障记录。';
+          return { kind: 'success', text: `${status()}\n\n${guidance}\n\n${action === 'help' ? Object.values(RECOVERY).join('\n\n') : '/askdodo help · 故障说明 | /askdodo refresh · 刷新目录'}` };
         },
       });
     } catch { ctx.logger.warn('AskDodo optional diagnostic command unavailable; see the bundled guide.'); }
