@@ -18,15 +18,16 @@ For a new profile named `askdodo-lab`, replace the example absolute path below w
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.1.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.0.tgz
 dsh --profile askdodo-lab
 ```
 
 Enable the package in **Plugins** if needed. Restart only when DSH requests it.
 
-To build a tarball from a trusted checkout of this repository:
+To build a tarball from a trusted checkout of this repository with the required Node.js version:
 
 ```sh
+npm install --ignore-scripts
 npm run build
 npm pack
 ```
@@ -50,11 +51,29 @@ Keep keys out of prompts, project files and issue reports. DSH stores saved keys
 
 ## Understand the model list
 
-The preview includes seven selected chat models with catalog-declared tool support. These declarations are not evidence that real tool turns have passed acceptance. The list is shipped with this version; it is not a live availability guarantee. Exact request IDs remain separate from display names.
+The preview is restricted to seven selected chat IDs with catalog-declared tool support. These declarations do not establish successful tool turns or guarantee availability. Exact request IDs remain separate from display names.
 
 - **Abliterated** appears only when it is part of the catalog model name. It is not inferred from an ID suffix.
 - **Full**, **Limited** and **Unspecified** are separate content-level labels: Full and Limited reflect explicit catalog values; Unspecified means the catalog did not supply a recognized level. Neither a name nor a boolean fills in missing level data.
 - Content levels do not guarantee every request will be accepted, zero retention or additional file access. DSH permissions still apply. Check a model's input capabilities before attaching images.
+
+## Automatic catalog updates
+
+Version 0.2.0 refreshes public metadata at startup and every 30 minutes, without a key, account lookup or paid request. Only the seven reviewed IDs can enter the list. Names, Full/Limited levels, image support and capacities follow valid metadata; no newly discovered ID is added automatically.
+
+Offline, malformed, empty or unsafe partial responses preserve the last accepted list in memory. A restarted host begins with the packaged list. Possible removals keep current choices until a second consistent changed-revision catalog confirms the same missing IDs at least five minutes later. Removal checks also require a plausibly complete catalog (at least 80% of the packaged catalog's total count); this conservative rule can defer removal when the service changes its catalog substantially. An empty replacement is rejected. Once absence is confirmed, that ID is no longer offered by this runtime. Drafts and historical names remain with DSH; choose another model explicitly. The plugin never substitutes another ID.
+
+The native Models editor continues to show your configured model declarations. A custom model list, protocol or endpoint pauses automatic updates for that route; it is not overwritten. To use automatic metadata again, restore the packaged declarations deliberately. Changing a key does not require changing the list. Refreshes do not write profile patches, credentials or project files.
+
+Optional local commands help when needed:
+
+- **`/askdodo`** or **`/askdodo status`** shows refresh state, the last accepted timestamp and recovery guidance for this live session's latest AskDodo failure category.
+- **`/askdodo refresh`** requests the same anonymous public catalog once. It does not test the key or send inference; cancellation aborts the fetch.
+- **`/askdodo help`** shows the recovery reference. Never paste a key into these commands.
+
+Commands run in DSH without creating a model message. They are optional and need no extra setup. Only a finite error category and time are retained in memory per live Agent; request/response text and keys are not recorded by this plugin. The host may retain its normal command outcome events. If another plugin owns the command name, use this guide; the optional diagnostic command is not required for models to work.
+
+Upgrading from 0.1.0 preserves provider `askdodo-models`, row `askdodo-models-provider` and credential reference `ASKDODO_MODELS_API_KEY`. Install the new local package in the same profile. Existing explicit model/endpoint/protocol overrides remain in force.
 
 Current availability and prices are available in the [AskDodo text-model catalog](https://gateway.askdodo.com/v1/api-models?type=text). This preview does not display prices or balances. Usage is metered in AskDodo Credits; input, output and any cache charges follow the selected model's current terms. A tool loop can make several inference requests. Stopping a response may still incur charges. Review [Usage](https://askdodo.com/askdodo-api/usage/) when needed. The plugin adds no paid confirmation layer; sending a task uses DSH's normal request and permission flow.
 
@@ -83,12 +102,13 @@ Open **Plugins → Installed → AskDodo → Overview** to read the instructions
 | Symptom | Next step |
 | --- | --- |
 | AskDodo is missing | Check that the package is enabled in the profile you launched and that the DSH version matches. Keep other providers available. |
-| Key is missing, rejected or expired | Replace it in Models. Check account access separately from DSH tool permissions. |
-| Credits, key spending limit or rate limit | Review usage and key limits, or wait as directed; resume manually. |
+| Key is missing, rejected, revoked or expired | Account menu → Settings → Models → AskDodo → Edit → API key → Apply. Check account/model access separately from DSH tool permissions. |
+| Credits or key spending limit | Review both [Usage](https://askdodo.com/askdodo-api/usage/) and [API Keys](https://askdodo.com/askdodo-api/keys/). A generic quota code cannot establish which limit was reached. Adjust the relevant limit or balance, then resume manually. |
+| Rate limit | Follow DSH's wait guidance. Avoid repeated Send; resume manually when appropriate. |
 | Model retired or input unsupported | Keep your draft; remove an attachment, shorten the input or choose another model explicitly. |
-| Stream interrupted or a tool result is uncertain | Inspect partial output, files and usage before continuing. Do not blindly replay writes. |
+| Stream stopped, timed out or interrupted; tool result uncertain | Inspect partial output, files, the diff and usage before continuing. Do not blindly replay writes or tools; the request may already have incurred a charge. |
 
-The plugin does not switch providers on failure. DSH's own retry policy still applies. If you already configured AskDodo manually, keep that setup; the plugin uses `askdodo-models` as its own provider identity. Do not reuse an occupied identity or copy credentials automatically.
+After a native error, run `/askdodo` in the same live conversation for local category-based guidance. If structured details do not distinguish account Credits from key limits, it shows both checks. It does not inspect error text, query the balance, dismiss the native error, resend a prompt, replay tools or switch providers. DSH's own retry policy still applies. If you already configured AskDodo manually, keep that setup; the plugin uses `askdodo-models` as its own provider identity. Do not reuse an occupied identity or copy credentials automatically.
 
 To remove the preview, first select another model, then disable or uninstall AskDodo in **Plugins**. After closing the trial instance, the CLI equivalent is:
 

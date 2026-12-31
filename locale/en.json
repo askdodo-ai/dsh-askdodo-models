@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AskDodo Models",
-    "description": "Choose AskDodo chat models in DSH. Set your API key in Settings → Models → AskDodo.",
+    "description": "Choose AskDodo models with guarded public catalog updates. Configure your key in Settings → Models → AskDodo; optional /askdodo shows local recovery guidance.",
     "detail": "README.md"
   }
 }

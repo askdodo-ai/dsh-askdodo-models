@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AskDodo Models",
-    "description": "在 DSH 原生模型选择器使用 AskDodo。请到设置 → 模型 → AskDodo 配置 API Key。",
+    "description": "使用 AskDodo 原生模型选择与保守目录更新。到设置 → 模型 → AskDodo 配置 Key；可选 /askdodo 查看本地故障指引。",
     "detail": "README.zh.md"
   }
 }
