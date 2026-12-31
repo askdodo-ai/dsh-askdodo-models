@@ -44,7 +44,7 @@ description:
 | [模型](images/desktop-models.jpg) | AskDodo 分组及原生搜索、选型 | 凭据内容、私人会话 |
 | [状态](images/desktop-status.jpg) | `/askdodo status` 的普通诊断界面 | 推理、工具原文、真实用量或内部记录 |
 
-更新图片时仍使用无真实 API Key 的独立演示实例，人工确认脱敏后再替换 `docs/images/`。图片说明须与实际版本相符，不能用设计稿或模拟界面代替真实运行结果。
+更新图片时仍使用未配置真实 AskDodo API Key 的独立演示实例，人工确认脱敏后再替换 `docs/images/`。图片说明须与实际版本相符，不能用设计稿或模拟界面代替真实运行结果。
 
 ## 投稿前最后一遍
 

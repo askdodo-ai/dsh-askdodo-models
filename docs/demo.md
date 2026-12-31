@@ -51,7 +51,7 @@
 
 ## 真实界面
 
-以下为 DSH 0.4.0-rc.2 macOS Desktop 中 AskDodo Models 0.2.1 的原生界面，由无真实 API Key 的独立演示实例取得并人工检查。图片不含账号、凭据或私人路径，未在该 Desktop 中发送真实推理请求。
+以下为 DSH 0.4.0-rc.2 macOS Desktop 中 AskDodo Models 0.2.1 的原生界面，由未配置真实 AskDodo API Key 的独立演示实例取得并人工检查。图片不含账号、凭据或私人路径，未在该 Desktop 中发送真实推理请求。
 
 ### 安装并启用
 
