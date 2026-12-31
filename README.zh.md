@@ -2,60 +2,66 @@
 
 [English](README.md) | 中文
 
-在 DSH 原有模型选择器中选择 AskDodo 聊天模型，继续编程和写文案。插件新增独立的 AskDodo 提供商，预置地址、协议和模型列表，沿用原输入框、会话、工具与权限控制。
+在 DeepSeek Harness 里选用 **GLM、Kimi 等破甲模型**，直接**改代码、跑命令、写文案**。AskDodo Models 在原生选择器提供 **7 款模型，含 5 款 Abliterated（破甲）**。沿用 DSH 的输入框、项目和工具权限，**无需安装 AskDodo CLI**。
 
-**0.2.2 是面向 DSH 0.4.0-rc.2 的私有修订版**，尚未发布到 npm，也未上架 DSH 插件目录。本次修正上游繁忙错误的本地指引；验证范围与此前版本的实测见文末[验收记录](#验收记录)。
+**0.2.2 · 兼容 DSH 0.4.0-rc.2 · 私有本地包 · 按 AskDodo Credits 计费。** 当前未发布到 npm，也未上架插件市场，不能只输入包名安装。
 
-**无需安装 AskDodo CLI。** 安装此包，在 DSH 配置 Key、选择模型后，直接使用原输入框即可。
+[快速开始](#快速开始) · [取得安装包](#取得本地安装包) · [模型列表](#包内模型) · [使用示例](#编程与文案示例) · [故障恢复](#故障与卸载) · [兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)
 
-## 安装本地包
+## 快速开始
 
-在 DSH 中打开「插件 → 添加插件」，输入收到的 `.tgz` 文件在 **DSH 宿主上的本机绝对路径**，核对来源、版本和兼容性后安装，按需启用。平台兼容性和重启按宿主提示处理。远程 Web 宿主需要将包放在宿主上，你自己电脑的路径不会自动传到远端。管理员可能限制安装插件。
+1. **取得可信的本地 `.tgz`。** 如果只有私有源码访问权限，先[自行打包](#取得本地安装包)。
+2. **首次启动先跳过官方 Key 表单。** 若 **Get started → Add API Key** 打开 DeepSeek 官方表单，Desktop 选择 **Set up later**，部分版本叫 **Configure later**。绝不能在这里填 AskDodo Key。
+3. **在 Desktop 安装。** 打开 **Plugins → Add plugin**，填入绝对路径，例如 `/Users/you/Downloads/dsh-askdodo-0.2.2.tgz`。请替换成文件在 DSH 宿主上的实际位置。核对来源和版本后选择 **Install → Enable now**，确认显示 **Running**。仅在宿主要求时重启。
+4. **配置专用 AskDodo Key。** 在 [API Keys](https://askdodo.com/askdodo-api/keys/) 创建后，打开左下角 **Account menu → Settings → Models → AskDodo → Edit**，填入 **API key**，点 **Apply**。地址、协议和型号 ID 已预置。
+5. **选模型并发送。** 使用不含敏感信息的新对话。在已有会话切模型，可能把历史发送给新提供商。打开输入框旁的模型菜单，搜索实际英文 **Abliterated、Full 或 Limited**，也可使用 DSH 原生 **`/model`**。选好型号后，先试：
 
-初次体验建议使用独立 profile；Desktop 与 Web 可能使用不同 profile，应安装到实际启动的那一份。
+> 只回复「连接成功」，不调用工具。
 
-CLI 是备选方式。使用该版 DSH 要求的 Node.js `^24.22.3 || >=26.13.1`，并先安装 DSH CLI。
+![DSH 原生模型选择器中的五个 AskDodo Abliterated 候选](docs/images/desktop-models.jpg)
 
-如果尚无同名的 `askdodo-lab` profile，将下面的示例绝对路径替换为 tarball 在 DSH 宿主上的实际路径，再执行命令。第一条用于初始化 Web profile；已有同名 profile 时跳过，避免重置：
+*截图来自 AskDodo Models 0.2.1 的 macOS Desktop 原生选择器，数量对应当次目录快照。*
 
-```sh
-dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.2.tgz
-dsh --profile askdodo-lab
-```
+首次真实任务收到有效回复，才说明推理链路可用。**`/askdodo status` 只显示本地目录与诊断状态**。Key 已保存、型号可见都不是认证测试。尚未配置 Key 时，选择器可能显示 **No models available**。
 
-按需在「插件」中启用，只有 DSH 提示时才重启。
+## 取得本地安装包
 
-如果从可信的本仓库源码打包，使用要求的 Node.js 版本，在源码目录执行：
+**已有 `dsh-askdodo-0.2.2.tgz`？** 按快速步骤安装即可。远程 Web 使用的绝对路径必须位于运行 DSH 的主机上，不是从浏览器上传文件。安装到实际启动的 profile。Desktop 和 Web 可能使用不同 profile。
+
+**只有私有源码？** 在有权限访问的[仓库](https://github.com/askdodo-ai/dsh-askdodo)可信副本中，使用 Node.js `^24.22.3 || >=26.13.1`，运行：
 
 ```sh
 npm run build
 npm run check
 npm pack --ignore-scripts
+pwd
 ```
 
-构建只用 Node 内置能力，无需先安装依赖。开发宿主集成时才单独运行 `npm install --ignore-scripts` 解析固定版本 SDK 开发 peer。然后执行上面的本地安装命令。此预览版暂不能直接按包名从注册表安装。
+生成的 `dsh-askdodo-0.2.2.tgz` 就在仓库根目录。macOS/Linux 的 `pwd` 会显示该目录的绝对路径，可据此替换步骤 3 中的示例路径。构建只用 Node 内置能力，无需先安装依赖。可选的 **DSH CLI** 安装方式、Desktop 内置命令和安全的 profile 初始化条件见[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)，它不需要 AskDodo CLI。
 
-## 配置并选择模型
+## 编程与文案示例
 
-1. 首次启动时，「Get started → Add API Key」可能弹出 DeepSeek 官方密钥表单。请选择 **Configure later**，**绝不能在该表单填写 AskDodo Key**。
-2. 登录 [AskDodo API Keys](https://askdodo.com/askdodo-api/keys/)，创建专用 Key，或使用已有 Key。
-3. 打开左下角「Account menu → Settings → Models → AskDodo → Edit」，在 **API key** 中填写密钥，再点 **Apply**。无需填写地址、协议或模型 ID。以后在同一处更换或清除密钥。
-4. 初次体验先新建空白会话，打开输入框旁的模型选择器，搜索 **Abliterated、Full 或 Limited**，选择 AskDodo 模型后发送任务。也可使用 DSH 原生 **`/model`** 命令。标有 **Abliterated** 的模型可以作为编程和写作的主模型。
+以下是可尝试的提示词示例，不代表每个型号都能完成所有任务。
 
-尚未配置 Key 时，选择器可能显示 **No models available**。请先按上述路径完成 AskDodo 配置，再选择模型。
+**示例：修复小型发票工具**
 
-编程任务和文案直接写进 DSH 原输入框，不需要 AskDodo 专用提示词语法，也不用另开聊天窗口。发送与换行沿用宿主操作。若完成后的多行文案在视觉上并成一段，可在当前宿主提供该选项时使用 DSH 原生“保留单换行”，或要求模型用空行分段；插件不改写输入和 Markdown。
+> 这个发票程序遇到空订单会报错。请找出原因，做最小修复，运行原有演示，展示差异和三笔总额。只用现有演示，不新增依赖，不改无关文件。
 
-独立提供商 ID 为 `askdodo-models`，也支持 DSH 原生环境变量后备 `ASKDODO_MODELS_API_KEY`。
+审阅真实工具回执、命令退出码和文件差异。已记录的 Desktop 实测使用 **DeepSeek V4.1 Flash 1214 Uncensored** 修复小型发票项目，独立复跑得到 `12.75 / 22.00 / 0.00`。七款共同完成的是只读工具验收，不是这个改码任务。
 
-不要把 Key 发进对话、写进项目文件或贴到问题反馈中。DSH 通过自身凭据服务保存密钥，依宿主后端可能使用 `.credentials.yaml` 等明文文件。不要把 DSH 配置目录加入版本库，不分享凭据文件，也不展示真实密钥；只使用可信主机和浏览器来源。「已保存」或「能看到模型」不等于推理成功，真实请求返回有效答案才算调用成功。安装和保存不会自动发起付费试聊或查询余额。
+**示例：写海报，再连续改稿**
 
-**选择模型也会改变 DSH 新会话的默认模型。** 已发送过请求的其他会话会保留自身记录的模型。如果在已有会话中切换模型，下一次请求可能把历史消息、已纳入的文件和工具结果发送给 AskDodo。只想试用时，用完请切回原模型。标题、翻译、子任务和自动审查遵循 DSH 自身设置，可能使用其他提供商。
+> 为新品手账写三条不同的中文海报短句，每条不超过十二个汉字。不编造价格或折扣，只在对话中回答，不访问文件。
 
-## 看懂模型列表
+在同一会话继续：
 
-预览版限定七个目录声明支持工具的聊天型号 ID。能力声明不能证明真实工具回合成功，也不保证可用性；界面名称与真实请求 ID 分开保留。
+> 用第二条原句开头，写两段到店邀请。不要修改文件。
+
+直接使用原输入框，发送和换行沿用 DSH 操作，不用另开 AskDodo 聊天窗口。若宿主提供保留单换行的选项，可用它调整显示，或要求用空行分段。准备保存时再单独要求写文件，并核对是否覆盖已有内容。
+
+## 包内模型
+
+包内目录按内容等级分为 **6 款 Full、1 款 Limited**。其中 5 款 Full 的名称包含 Abliterated（破甲），内容等级与型号身份是不同标签。
 
 | 型号 | 精确请求 ID | 包内等级 / 图片输入 |
 | --- | --- | --- |
@@ -67,85 +73,43 @@ npm pack --ignore-scripts
 | DeepSeek V4.1 Flash 1214 Uncensored | `deepseek-v4-1-flash-1214-u` | Full / 支持 |
 | DeepSeek V4 Pro | `deepseek-v4-pro-u` | Limited / 不支持 |
 
-- **Abliterated（破甲）**：仅在目录模型名称明确包含该词时展示，不根据 ID 后缀推断。
-- **Full、Limited、Unspecified**：独立的内容等级。Full 和 Limited 对应目录明确声明的等级；Unspecified 表示目录未给出可识别等级。不根据名称或布尔值补全等级。
-- 内容等级不保证任何请求都能通过，也不代表零留存或更多文件权限。工具仍受 DSH 权限控制。发送图片前，先核对该模型是否支持图片输入。
+**Abliterated（破甲）**是已审阅的型号身份，不根据 ID 后缀推断。**Full、Limited、Unspecified** 是独立的内容等级，取自目录明确声明。缺失等级保持 Unspecified。这些标签不保证所有请求都被接受、零留存或更多文件权限。附图前先核对视觉能力。
 
-## 自动更新目录
+插件在启动时及每 30 分钟匿名刷新这些已审阅 ID 的元数据。显示名由本地维护，合法的等级、视觉能力和容量可在已审阅范围内更新。离线或无效响应保留最近有效或包内列表。疑似下线需保守的重复确认，确认后请手动重选，草稿和历史仍由 DSH 保留。
 
-插件在启动时及每 30 分钟刷新公开元数据，不携带 Key，不查询账户，也不发起付费请求。只有七个已审阅的精确 ID 可以进入列表。显示名固定为本地已审阅的型号身份，不将远端名称或任意字段直接作为界面内容。有效的 Full/Limited 等级、视觉能力和容量可在已审阅的容量上限内更新；更大容量或新的思考参数契约需维护者复核，不会自动加入新发现的 ID。
+原生型号列表、地址或协议的自定义修改会暂停该路由自动更新，插件保留你的覆盖配置。刷新不写凭据或 profile patch。边界详见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md)。
 
-离线、格式错误、空响应或不安全的部分响应会保留内存中最近有效的列表；宿主重启后先使用包内列表。疑似下线时先保留当前选项，只有至少五分钟后的第二份一致新修订目录仍缺少相同 ID，才确认目录缺失。下线检查还要求目录条目数不少于包内全目录总数的 80%；服务大幅调整目录时，这项保守规则可能推迟下线确认。全空替换会被拒绝。确认缺失后，本次运行不再提供该 ID；草稿和历史名称仍由 DSH 保留，请手动选择其他型号。插件不会替换成另一个 ID。
+## 计费、隐私与权限
 
-原生模型编辑器继续显示你的配置声明。自定义型号列表、协议或地址后，该路由的自动更新会暂停，插件不覆盖修改。需要恢复自动元数据时，再主动恢复包内声明；更换 Key 不需要改型号列表。刷新不会写入 profile patch、凭据或项目文件。
+真实请求按 AskDodo Credits 计费。一次工具循环可能触发多次推理，停止后仍可能收费。需要时查看[实时目录](https://gateway.askdodo.com/v1/api-models?type=text)和[用量](https://askdodo.com/askdodo-api/usage/)。插件不查余额，也没有额外的付费确认层。DSH 自身的重试策略仍然生效。
 
-需要排查时，可选用本地命令：
+保留 DSH 原有工具审批，被拒绝不代表可以换一种方式执行。**选模型也会改变新会话的默认模型。** 已发送过请求的其他会话保留自身记录。在已有会话切换后，下一次请求可能将历史、已纳入的文件和工具结果发送给新提供商。标题、翻译、子任务和自动审查遵循宿主各自设置。
 
-- **`/askdodo`** 或 **`/askdodo status`**：查看刷新状态、最近有效时间，以及本次运行中当前会话最近一次 AskDodo 故障分类的恢复指引。
-- **`/askdodo refresh`**：单次请求相同匿名公开目录，不验证 Key，不发起推理；取消时中止获取。
-- **`/askdodo help`**：查看完整恢复说明。不要在命令中粘贴 Key。
+只用可信主机与浏览器来源。不要把 Key 写进对话、项目、截图或反馈。DSH 凭据后端可能使用 `.credentials.yaml` 等明文文件，不能把配置目录加入版本库或分享凭据文件。提供商 ID 为 `askdodo-models`，原生环境变量后备为 `ASKDODO_MODELS_API_KEY`。更换或清除 Key 仍在原生模型表单完成。
 
-在 Web 和 Desktop 中，命令结果显示在原生状态弹窗，空白 New Session 也可使用。结果保留到你主动关闭，可点 **Close / 关闭** 或按 **Escape**。`/askdodo help` 在同一可滚动弹窗展示完整恢复说明，不会开始模型对话。其他命令界面沿用 DSH 自身的结果展示。
-
-如果中断正文从普通聊天界面消失，可在同一会话打开 `/askdodo`，点 **查看中断正文**。这时才从该会话已加载的原生日志窗口读取最近可核验的 AskDodo 失败请求，只显示普通正文及轮次、步骤和时间，排除思考内容和工具数据。内容未完成，最多显示 65,536 个字符，关闭或切换会话即清空；不发给模型、不写入副本，也不加入命令结果日志。若失败请求或对应提供商 header 不在已加载的连续窗口内，会说明无法核验，不打开更早历史或其他会话。
-
-命令不是使用前提，也无需额外配置。自动诊断只在内存中按当前 Agent 保留有限故障分类和时间，不捕获响应流或 Key；显式查看的中断正文只留在当前弹窗中。DSH 自身已有会话日志和正常命令结果事件仍由宿主管理。若命令名已被其他插件占用，可直接按本文排查，模型使用不依赖诊断命令。
-
-从 0.1.0 或 0.2.0 升级保留提供商 `askdodo-models`、行 `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`。在同一 profile 安装新本地包即可，已有明确的型号、地址或协议覆盖继续生效。目录刷新通知只让原生选择器重新读取列表，不清理你的覆盖配置，也不替你选择型号。
-
-实时可用性和价格请查 [AskDodo 文本模型目录](https://gateway.askdodo.com/v1/api-models?type=text)。此预览版不展示价格或余额。实际使用按 AskDodo Credits 计费，输入、输出和缓存费用以所选模型当前条款为准。一次工具循环可能触发多次推理，停止回复仍可能产生费用。需要时查看[用量](https://askdodo.com/askdodo-api/usage/)。插件没有额外的付费确认层，发送任务沿用 DSH 原生请求与权限流程。
-
-## 试一个实际任务
-
-选择支持工具的 Abliterated 模型，保留当前项目和 DSH 权限：
-
-> 阅读导出逻辑和现有检查，解释为什么空列表会失败。先等我同意再修改，然后运行相关现有检查并展示差异。
-
-只写文案时，可以先发：
-
-> 为深夜咖啡店写三条风格不同的中文海报标题，每条不超过 12 个汉字。只返回标题，不访问文件。
-
-再在同一会话继续：
-
-> 保留第二条的语气，在这里写两段开业文案。不要修改文件。
-
-准备保存时再明确要求，例如「另存为 campaign-v2.md；如果文件已存在，先问我再覆盖」。审阅实际差异和检查结果。工具访问被拒绝后，不代表可以换一种方式重试。
-
-## 在 DSH 内阅读说明
-
-打开「插件 → 已安装 → AskDodo → 概述」，阅读安装包自带的说明，有对应语言时按当前界面语言显示。它读取本地包文档，不读取仓库最新 README。加载失败时点「重试」，或阅读 tarball 附带的 README。
-
-## 恢复与卸载
+## 故障与卸载
 
 | 情况 | 下一步 |
 | --- | --- |
-| 找不到 AskDodo | 确认在实际启动的 profile 中启用了插件，且 DSH 版本匹配；其他提供商仍可继续使用。 |
-| Key 缺少、被拒绝、撤销或过期 | 左下角 Account menu → Settings → Models → AskDodo → Edit → API key → Apply；分别检查账户/型号权限和 DSH 工具权限。 |
-| Credits 或 Key 额度 | 分别核对[用量](https://askdodo.com/askdodo-api/usage/)和 [API Keys](https://askdodo.com/askdodo-api/keys/)。通用 quota 错误码不能区分二者；调整对应余额或限额后手动继续。 |
-| 上游繁忙或不可用（结构化 503 / `upstream_busy`） | 先等待并检查已有输出和文件，之后仅手动继续；勿重放工具，也不要直接认定是个人限流。 |
-| 请求受限（结构化 429） | 按宿主提示等待，检查已有输出和文件后再手动继续，勿重放工具。 |
-| 只有泛化 `RATE_LIMIT`，没有具体状态或代码 | 可能是请求受限，也可能是上游暂忙；插件不擅自下结论。先等待、检查先前动作，再手动继续。 |
-| 模型下线或输入不兼容 | 保留草稿，移除附件、缩短输入，或手动选择其他模型。 |
-| 流式停止、超时或中断，工具结果不确定 | 先检查部分输出、文件、差异与用量，再决定是否继续；不要直接重放写入或工具，请求可能已经收费。 |
+| 找不到 AskDodo 或型号 | 核对 profile、DSH 兼容版本、启用/Running 状态和保存的 Key。其他提供商仍可使用。 |
+| Key 缺失、被拒绝、撤销或过期 | **Models → AskDodo → Edit → API key → Apply**，分别核对账户/型号权限与 DSH 工具权限。 |
+| Credits 或 Key 限额 | 分别检查[用量](https://askdodo.com/askdodo-api/usage/)和 [API Keys](https://askdodo.com/askdodo-api/keys/)，泛化 quota 码不能区分二者。 |
+| 上游暂忙 / 503 | 等待并检查已有输出和文件后手动继续，勿直接认定为个人限流，也不要重放工具。 |
+| 429 或泛化 `RATE_LIMIT` | 按提示等待。缺少具体状态时，可能是请求受限或上游负载。核对先前动作后再手动继续。 |
+| 型号下线或输入不支持 | 保留草稿，移除附件、缩短输入或手动选择其他型号。 |
+| 流式中断或工具结果不确定 | 先检查部分输出、文件、差异与用量，勿直接重复写入或工具。 |
 
-原生报错后，可在同一运行中的会话使用 `/askdodo` 查看本地分类指引。结构化信息不足以区分账户 Credits 和 Key 限额时，会同时提供两处排查入口。插件不解析错误原文、不查询余额、不隐藏原生错误、不重发提示词、不回放工具，也不切换提供商；DSH 自身的重试策略仍然生效。已有手动 AskDodo 配置可以保留，插件使用独立提供商标识 `askdodo-models`。不要复用已被占用的标识，也不要自动复制密钥。
+可选的 **`/askdodo`** 或 **`/askdodo status`** 显示本地刷新状态及当前运行中本会话最近故障分类。**`/askdodo help`** 查看恢复说明。**`/askdodo refresh`** 只读取公开目录。这些命令不发起推理，也不验证 Key。原生弹窗保留到点 **Close** 或按 **Escape** 关闭。
 
-卸载前先选回其他模型，再在「插件」中停用或卸载 AskDodo。关闭体验实例后，也可用 CLI 移除：
+中断后若正文消失，可在弹窗点 **查看中断正文**，只读取同一会话已加载且可核验的普通文本，排除思考和工具数据。不检索更早历史、不保存副本，关闭或切换会话即清空。插件不解析原始错误 message、头或正文，不切换提供商、不重发提示词或回放工具。
 
-```sh
-dsh plugin --profile askdodo-lab remove dsh-askdodo
-```
+卸载前先选回其他模型，再在 **Plugins** 停用或卸载 AskDodo Models。清除本地 Key、卸载包、在 AskDodo 撤销 Key 是不同动作，只处理准备停用的凭据，其他功能可能共用它。
 
-清除本地密钥、卸载插件和在 AskDodo 撤销 Key 是三个独立动作。只处理准备停用的凭据，其他功能可能共用它。其他提供商和历史会话仍由 DSH 管理。
+## 实证与进一步说明
 
-## 验收记录
+- **0.2.1：**七款各完成一次真实只读工具往返和中文输出，共 14 次直连请求。Desktop 的真实编程与手动简化后的文案使用 DeepSeek V4.1 Flash 1214 Uncensored。总结遇 503 后，使用者选 Continue generating 成功续答。临时验收限制、较早的截断和文案事实性风险均保留在记录中。
+- **0.2.2：**利用既有结构化失败修正本地 503/busy 指引，通过构建、打包检查和全新 profile 安装。没有为此重新执行付费七款验收或端到端 503 回放。
 
-0.2.2 于 2026-12-31 完成本地验证：核对官方 DSH 结构化错误传递代码，只查看既有失败的 `code=RATE_LIMIT`、`status=503`，并人工查看生产分类函数的返回值；运行构建、生成内容一致性、语法和本地打包检查。本次修订未发送新的推理请求，也未执行端到端 503 回放。插件不解析、保存或展示原始错误 message、头或正文。
+详见[兼容性记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)、[GUI 演示](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[打包指南](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)和[市场草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限，草案不代表已收录。私下反馈与审查限制见 [SECURITY.md](https://github.com/askdodo-ai/dsh-askdodo/blob/main/SECURITY.md)。
 
-0.2.1 的直连兼容性验收覆盖**七款模型、共 14 次流式请求**：各型号先请求 `read_note`，收到实际文件结果后返回中文文案和对应验证 code。这证明所采样的协议与工具往返，不代表优惠承诺已获验证，也不代表七款都完成了真实项目写入。
-
-隔离 macOS Desktop 的 DSH 0.4.0-rc.2 还使用 **DeepSeek V4.1 Flash 1214 Uncensored** 完成真实任务。Key 由官方宿主环境后备提供，未在界面输入真实 Key。模型自主读取小型发票项目、修复求和初值并运行原有演示；独立复跑确认成功，源文件仅一行变化。文案及手动简化后的续写也已完成。编程总结遭遇上游 503 后，使用者手动继续并成功收到总结。这些实测采用仅用于验收的临时请求数与输出限制，不表示 0.2.2 已重复相同真实调用；具体范围、截断经过和 code 文案风险见[兼容性与 Desktop 记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)。
-
-## 仓库资料
-
-私有仓库另有[兼容性与 Desktop 记录](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/compatibility.md)、[演示步骤](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)、[本地打包说明](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)和[市场投稿草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限；它们不是安装包的使用前提，草案也不代表已经发布或收录。凭据边界、依赖审查范围和私下反馈方式见 [SECURITY.md](SECURITY.md)。
+在 DSH 内打开 **Plugins → Installed → AskDodo Models → Overview**，读取的是安装包自带说明，不是仓库最新 README。加载失败时可点 **Retry**。
