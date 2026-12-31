@@ -71,7 +71,9 @@ Optional local commands help when needed:
 - **`/askdodo refresh`** requests the same anonymous public catalog once. It does not test the key or send inference; cancellation aborts the fetch.
 - **`/askdodo help`** shows the recovery reference. Never paste a key into these commands.
 
-Commands run in DSH without creating a model message. They are optional and need no extra setup. Only a finite error category and time are retained in memory per live Agent; request/response text and keys are not recorded by this plugin. The host may retain its normal command outcome events. If another plugin owns the command name, use this guide; the optional diagnostic command is not required for models to work.
+In Web and Desktop, these command results open a native status dialog, including from an empty New Session. The result stays visible until you close it; use **Close** or **Escape**. `/askdodo help` shows the longer recovery reference in the same scrollable dialog. This does not start a model conversation. Other command interfaces use DSH's own result display.
+
+Commands are optional and need no extra setup. Only a finite error category and time are retained in memory per live Agent; request/response text and keys are not recorded by this plugin. The host may retain its normal command outcome events. If another plugin owns the command name, use this guide; the optional diagnostic command is not required for models to work.
 
 Upgrading from 0.1.0 preserves provider `askdodo-models`, row `askdodo-models-provider` and credential reference `ASKDODO_MODELS_API_KEY`. Install the new local package in the same profile. Existing explicit model/endpoint/protocol overrides remain in force.
 
