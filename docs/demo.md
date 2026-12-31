@@ -49,8 +49,28 @@
 
 先切回其他提供商，再到 **Plugins** 停用或卸载 AskDodo。核对原 provider 与会话记录仍在。清除示例 Key、卸载包、在官网撤销真实 Key 是独立操作；只处理本次试用所用的凭据。
 
-## 界面图片
+## 真实界面
 
-演示截图应来自无真实凭据的独立实例，分别展示安装状态、原生模型选择与状态弹窗。图片须先人工确认没有账号、Key、私人路径、会话内容或其他窗口。尚未提供可公开图片时，上面的步骤可独立作为离线演示指引；不以设计稿或模拟界面替代真实截图。
+以下为 DSH 0.4.0-rc.2 macOS Desktop 中 AskDodo Models 0.2.1 的原生界面，由无真实 API Key 的独立演示实例取得并人工检查。图片不含账号、凭据或私人路径，未在该 Desktop 中发送真实推理请求。
+
+### 安装并启用
+
+插件页显示 0.2.1，组件状态为 Running。
+
+![DSH Desktop 插件页中的 AskDodo Models 0.2.1 与 Running 状态](images/desktop-install.jpg)
+
+### 原生模型搜索
+
+原生选择器搜索 Abliterated，显示 AskDodo 候选。此次核对还确认完整列表七项、Full 六项、Limited 一项，能选 GLM 并手动切换 Kimi；这些数量对应本次目录快照，不是未来目录的保证。
+
+![原生模型选择器中搜索 Abliterated 后的五个 AskDodo 候选](images/desktop-models.jpg)
+
+### 本地状态诊断
+
+`/askdodo status` 打开原生弹窗，显示 current、7/7 与匿名元数据刷新状态。这里没有验证示例 Key 是否有效。
+
+![AskDodo Models 原生状态弹窗显示 current 和 7/7](images/desktop-status.jpg)
+
+本次还核对了示例值保存和重启后七项保留。真实 Key 的直连流式请求在另一独立 DSH 环境验证，不由这些截图证明；完整验证范围见 [使用说明](../README.zh.md)。
 
 相关材料：[使用说明](../README.zh.md) · [本地打包与恢复](packaging.md) · [目录条目草稿](marketplace.md)。

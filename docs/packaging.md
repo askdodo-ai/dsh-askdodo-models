@@ -45,6 +45,8 @@ Desktop 的 `desktop` profile 由 Electron 管理。先完整退出试用应用�
 
 重启同一 Desktop 后核对实际安装版本、插件 Running 状态、原生模型列表和诊断界面。普通 npm CLI 不能代管 Desktop profile；也不能通过放宽 engine 或 peer 限制来替代兼容性验证。官方行为见 [DSH CLI](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/README.md) 与 [Desktop 内置命令说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)。
 
+0.2.1 已在该版 macOS Desktop 核对本地安装、启用、示例值保存、重启、搜索与切换，以及 `/askdodo status`。已安装包的全部十六个文件与对应 tarball 一致；真实界面见[演示截图](demo.md#真实界面)。示例值与可见列表不代表认证或付费推理成功。
+
 包已包含运行文件，没有生产依赖下载或构建脚本；SDK 由兼容的 DSH 提供。离线安装仍要求主机的包管理器可用。第一次下载包管理器本身、或主机其他插件的依赖问题，要与此 tarball 分开处理。受限环境下为 pnpm 设置专用可写缓存、store 和绝对 `XDG_RUNTIME_DIR`，不要改用户的全局 store 或放开整个文件系统。pnpm 的独立锁目录行为见[官方记录](https://github.com/pnpm/pnpm/issues/16390)。
 
 ## 升级、核对和恢复
