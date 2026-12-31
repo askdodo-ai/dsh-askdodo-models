@@ -32,9 +32,9 @@ export async function readPublicCatalog(signal) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
-// A removal is conservative: all non-allowlist anchors from the reviewed full catalog must remain,
-// revisions must be present and consistent, and a changed revision must repeat after five minutes.
-// If the service changes its list format or removes anchors, keep the previous catalog for review.
+// A removal requires a plausibly complete catalog (at least 80% of the reviewed list), a consistent
+// changed revision, and the same missing IDs in a second observation after five minutes.
+// When all seven IDs are present, their valid metadata can refresh without relying on unrelated IDs.
 export function inspectCatalog(response, baseline, current, pending, now) {
   if (response?.object !== 'list' || !Array.isArray(response.data) || !response.data.length) throw new Error('CATALOG_FORMAT');
   const entries = new Map();
@@ -47,8 +47,6 @@ export function inspectCatalog(response, baseline, current, pending, now) {
   }
   if (revisions.size !== 1) throw new Error('CATALOG_REVISION');
   if (!baseline.catalogIds?.length) throw new Error('CATALOG_BASELINE');
-  const anchors = baseline.catalogIds.filter((id) => !MODEL_IDS.includes(id));
-  if (!anchors.length || anchors.some((id) => !entries.has(id))) throw new Error('CATALOG_PARTIAL');
   const revision = [...revisions][0];
   const available = MODEL_IDS.filter((id) => entries.has(id));
   // Validate every present allowlisted entry before committing any changes.
@@ -56,6 +54,7 @@ export function inspectCatalog(response, baseline, current, pending, now) {
   if (!models.length) throw new Error('CATALOG_EMPTY');
   const missing = MODEL_IDS.filter((id) => !entries.has(id));
   if (!missing.length) return { models, revision, pending: undefined, retired: [] };
+  if (entries.size < Math.ceil(baseline.catalogIds.length * 0.8)) throw new Error('CATALOG_PARTIAL');
   const priorRevision = current.revision;
   if (revision === priorRevision && missing.every((id) => !current.models.some((model) => model.id === id))) {
     return { models, revision, pending: undefined, retired: missing };

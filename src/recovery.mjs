@@ -11,16 +11,22 @@ const GROUPS = {
 export function failureCategory(error) {
   const codes = [];
   const seen = new Set();
-  for (let current = error; current && typeof current === 'object' && seen.size < 5; current = current.cause) {
-    if (seen.has(current)) break;
+  const queue = [error];
+  const own = (object, key) => Object.getOwnPropertyDescriptor(object, key)?.value;
+  while (queue.length && seen.size < 10) {
+    const current = queue.shift();
+    if (!current || typeof current !== 'object' || seen.has(current)) continue;
     seen.add(current);
-    const descriptor = Object.getOwnPropertyDescriptor(current, 'code');
-    if (typeof descriptor?.value === 'string') codes.push(descriptor.value);
+    const code = own(current, 'code');
+    if (typeof code === 'string') codes.push(code);
+    const status = own(current, 'status');
+    if ([401, 402, 403, 429].includes(status)) codes.push(`HTTP_${status}`);
+    queue.push(own(current, 'cause'), own(current, 'failure'));
   }
   if (codes.includes('api_key_spend_limit_exceeded')) return 'key-limit';
   if (codes.includes('daily_limit_exceeded')) return 'key-limit';
   if (codes.includes('insufficient_credits')) return 'balance';
-  for (const code of codes) if (GROUPS[code]) return GROUPS[code];
+  for (const code of codes) if (Object.hasOwn(GROUPS, code)) return GROUPS[code];
   return 'unknown';
 }
 

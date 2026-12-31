@@ -64,6 +64,7 @@ export function apply(ctx, config) {
       lastChecked = new Date().toISOString();
       try {
         const response = await readPublicCatalog(requestSignal);
+        requestSignal.throwIfAborted();
         if (stopped || !automatic()) return 'paused-user-config';
         const next = inspectCatalog(response, baseline, current, pending, Date.now());
         if (next.models) {
