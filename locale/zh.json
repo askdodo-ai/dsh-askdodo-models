@@ -2,6 +2,6 @@
   "meta": {
     "title": "AskDodo Models",
     "description": "在 DSH 原生模型选择器使用 AskDodo。请到设置 → 模型 → AskDodo 配置 API Key。",
-    "detail": "README.zh-CN.md"
+    "detail": "README.zh.md"
   }
 }

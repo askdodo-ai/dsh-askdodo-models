@@ -4,7 +4,7 @@
   "description": "AskDodo Models in the native DSH model picker. Configure your key in Settings → Models → AskDodo.",
   "type": "module",
   "license": "MIT",
-  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "scripts", "README.md", "README.zh-CN.md", "LICENSE"],
+  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "scripts", "README.md", "README.zh.md", "LICENSE"],
   "exports": {
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
