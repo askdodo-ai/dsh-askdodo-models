@@ -2,6 +2,8 @@
 
 用独立的 DSH 0.4.0-rc.2 试用环境演示：本地安装 → 原生模型设置 → 选型与切换 → 本地诊断 → 重启与卸载。无凭据演示不需要 AskDodo CLI，也不发送模型请求。包的构建方式见 [packaging.md](packaging.md)。
 
+若独立 Desktop 仍显示已有账号，保持账号状态不动；只做本地界面演示，不发送任务，截图不包含账号区域。
+
 ## 安装并跳过官方 Key
 
 1. 打开全新的 DSH 试用实例。首次向导如显示 **Get started → Add API Key**，选择 **Configure later**。这是 DeepSeek 官方表单，不在这里填写 AskDodo Key。
