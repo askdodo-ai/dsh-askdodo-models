@@ -1,0 +1,21 @@
+{
+  "name": "dsh-askdodo",
+  "version": "0.1.0",
+  "description": "AskDodo Models in the native DSH model picker. Configure your key in Settings → Models → AskDodo.",
+  "type": "module",
+  "license": "MIT",
+  "files": ["cordis.patch.yml", "catalog.json", "locale", "README.md", "README.zh-CN.md", "LICENSE"],
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./catalog.json": "./catalog.json"
+  },
+  "engines": { "dsh": "0.4.0-rc.2", "node": "^24.22.3 || >=26.13.1" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "catalog:refresh": "node scripts/refresh-catalog.mjs"
+  },
+  "keywords": ["dsh-plugin", "deepseek-harness", "askdodo", "models"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

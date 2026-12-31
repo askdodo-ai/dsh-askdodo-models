@@ -1,0 +1,224 @@
+{
+  "source": "https://gateway.askdodo.com/v1/api-models?type=text",
+  "retrievedAt": "2026-12-31T03:08:39.008Z",
+  "qualification": "Public metadata only; paid inference and coding/writing tool turns are not verified.",
+  "models": [
+    {
+      "id": "glm-5-3-flash-abliterated-u",
+      "object": "model",
+      "name": "GLM 5.3 Flash Abliterated",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1048576,
+        "max_output_tokens": 131072,
+        "tools": true,
+        "vision": true,
+        "uncensored": true,
+        "uncensored_level": "full",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "288000",
+          "output": "1200000",
+          "cache_read": "72000",
+          "cache_write": null,
+          "price_version": "catalog-glm-5-3-flash-abliterated-u",
+          "effective_at": "2026-12-02T02:55:25.799368Z"
+        }
+      }
+    },
+    {
+      "id": "kimi-k3-1-pro-abliterated-u",
+      "object": "model",
+      "name": "Kimi K3.1 Pro Abliterated",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1048576,
+        "max_output_tokens": 131072,
+        "tools": true,
+        "vision": true,
+        "uncensored": true,
+        "uncensored_level": "full",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "3360000",
+          "output": "9600000",
+          "cache_read": "336000",
+          "cache_write": null,
+          "price_version": "catalog-kimi-k3-1-pro-abliterated-u",
+          "effective_at": "2026-12-02T02:55:25.799368Z"
+        }
+      }
+    },
+    {
+      "id": "abliterated-large-v2-u",
+      "object": "model",
+      "name": "Abliterated Large V2",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1000000,
+        "max_output_tokens": 32768,
+        "tools": true,
+        "vision": false,
+        "uncensored": true,
+        "uncensored_level": "full",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "1800000",
+          "output": "3000000",
+          "cache_read": "180000",
+          "cache_write": null,
+          "price_version": "catalog-abliterated-large-v2-u",
+          "effective_at": "2026-11-29T10:42:19.716136Z"
+        }
+      }
+    },
+    {
+      "id": "glm-5-3-abliterated-u",
+      "object": "model",
+      "name": "GLM 5.3 Abliterated",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1048576,
+        "max_output_tokens": 131072,
+        "tools": true,
+        "vision": false,
+        "uncensored": true,
+        "uncensored_level": "full",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "1800000",
+          "output": "3600000",
+          "cache_read": "360000",
+          "cache_write": null,
+          "price_version": "catalog-glm-5-3-abliterated-u",
+          "effective_at": "2026-12-02T02:55:25.799368Z"
+        }
+      }
+    },
+    {
+      "id": "hy4-abliterated-u",
+      "object": "model",
+      "name": "Hy4 Abliterated",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "tools": true,
+        "vision": true,
+        "uncensored": true,
+        "uncensored_level": "full",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "1920000",
+          "output": "3840000",
+          "cache_read": "360000",
+          "cache_write": null,
+          "price_version": "catalog-hy4-abliterated-u",
+          "effective_at": "2026-12-02T02:55:25.799368Z"
+        }
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-u",
+      "object": "model",
+      "name": "DeepSeek V4.1 Flash 1214 Uncensored",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "tools": true,
+        "vision": true,
+        "uncensored": true,
+        "uncensored_level": "full",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "96000",
+          "output": "420000",
+          "cache_read": "12000",
+          "cache_write": null,
+          "price_version": "catalog-deepseek-v4-1-flash-1214-u",
+          "effective_at": "2026-11-02T07:47:51.276012Z"
+        }
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-u",
+      "object": "model",
+      "name": "DeepSeek V4 Pro",
+      "dodo": {
+        "protocols": [
+          "chat_completions"
+        ],
+        "context_window": 1048576,
+        "max_output_tokens": 393216,
+        "tools": true,
+        "vision": false,
+        "uncensored": true,
+        "uncensored_level": "limited",
+        "zero_data_retention": false,
+        "tee": false,
+        "structured_output": false,
+        "thinking_levels": [],
+        "default_thinking_level": null,
+        "catalog_revision": "cc31d648f8e994d0",
+        "price": {
+          "unit": "microUSD/1M_tokens",
+          "input": "1584000",
+          "output": "4752000",
+          "cache_read": "52800",
+          "cache_write": null,
+          "price_version": "catalog-deepseek-v4-pro-u",
+          "effective_at": "2026-10-26T12:38:02.476352Z"
+        }
+      }
+    }
+  ]
+}
