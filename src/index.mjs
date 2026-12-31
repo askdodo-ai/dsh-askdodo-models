@@ -70,11 +70,18 @@ export function apply(ctx, config) {
         if (next.models) {
           // Replace first: any adapter rejection leaves both our snapshot and the host unchanged.
           const candidate = { ...profile(), models: modelProfiles(next.models) };
+          const changed = !isDeepStrictEqual(clean(modelProfiles(current.models)), clean(candidate.models));
           registration.replace(candidate);
           current = { models: next.models, revision: next.revision };
           retired = next.retired;
           lastSuccess = new Date().toISOString();
           state = retired.length ? 'retired' : 'current';
+          // The pi-ai route registry updates the host profile; the native picker separately caches
+          // listModels(). Publish its public invalidation only after committing a changed catalog.
+          if (changed) {
+            try { ctx.emit('llm/models-updated', config.provider); }
+            catch { ctx.logger.warn('AskDodo model catalog accepted; a model-update listener failed.'); }
+          }
         } else {
           state = 'pending-removal';
         }

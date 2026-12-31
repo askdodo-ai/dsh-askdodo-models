@@ -78,8 +78,13 @@ exports.apply = (ctx) => {
   const locale = ctx.get('locale');
   const language = () => locale?.getSnapshot().active ?? 'en';
   const observeLanguage = (listener) => locale?.subscribe(listener) ?? (() => {});
+  const matchesCurrent = (entry) => {
+    const currentSession = ctx.get('uiSession')?.adapter.current.getSnapshot();
+    return currentSession?.key === entry.sessionId && ctx.get('sessions')?.binding(entry.sessionId) === entry.binding;
+  };
   const viewInterrupted = () => {
     if (!result) return;
+    if (!matchesCurrent(result)) { dismiss(); return; }
     let partial;
     try {
       const binding = ctx.get('sessions')?.binding(result.sessionId);
@@ -125,8 +130,13 @@ exports.apply = (ctx) => {
   ctx.inject(['commandUi'], (scope) => {
     scope.on('command/executed', (sessionId, commandName, outcome) => {
       if (commandName !== 'askdodo' || typeof outcome.text !== 'string' || !outcome.text) return;
-      update({ text: outcome.text, sessionId });
+      update({ text: outcome.text, sessionId, binding: ctx.get('sessions')?.binding(sessionId) });
     });
+  });
+  ctx.inject(['uiSession'], (scope) => {
+    scope.effect(() => scope.uiSession.adapter.current.subscribe(() => {
+      if (result && !matchesCurrent(result)) dismiss();
+    }));
   });
   ctx.on('dispose', () => { result = null; listeners.clear(); });
 };
