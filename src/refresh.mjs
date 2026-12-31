@@ -1,4 +1,4 @@
-import { CATALOG_URL, MODEL_IDS, selectModels } from './catalog.mjs';
+import { CATALOG_URL, MODEL_IDS, catalogToken, selectModels } from './catalog.mjs';
 
 export const REFRESH_INTERVAL_MS = 30 * 60_000;
 export const REMOVAL_CONFIRM_MS = 5 * 60_000;
@@ -11,9 +11,10 @@ export async function readPublicCatalog(signal) {
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
     headers: { accept: 'application/json' },
   });
-  if (!response.ok) throw new Error('CATALOG_HTTP');
-  if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('CATALOG_FORMAT');
-  if (Number(response.headers.get('content-length')) > MAX_CATALOG_BYTES) throw new Error('CATALOG_SIZE');
+  const reject = async (code) => { await response.body?.cancel().catch(() => {}); throw new Error(code); };
+  if (!response.ok) return reject('CATALOG_HTTP');
+  if (!response.headers.get('content-type')?.includes('application/json')) return reject('CATALOG_FORMAT');
+  if (Number(response.headers.get('content-length')) > MAX_CATALOG_BYTES) return reject('CATALOG_SIZE');
   const reader = response.body?.getReader();
   if (!reader) throw new Error('CATALOG_FORMAT');
   const chunks = [];
@@ -35,19 +36,23 @@ export async function readPublicCatalog(signal) {
 // A removal requires a plausibly complete catalog (at least 80% of the reviewed list), a consistent
 // changed revision, and the same missing IDs in a second observation after five minutes.
 // When all seven IDs are present, their valid metadata can refresh without relying on unrelated IDs.
-export function inspectCatalog(response, baseline, current, pending, now) {
-  if (response?.object !== 'list' || !Array.isArray(response.data) || !response.data.length) throw new Error('CATALOG_FORMAT');
+export function catalogEntries(response) {
+  if (response?.object !== 'list' || !Array.isArray(response.data) || !response.data.length || response.data.length > 2048) throw new Error('CATALOG_FORMAT');
   const entries = new Map();
   const revisions = new Set();
   for (const entry of response.data) {
-    if (typeof entry?.id !== 'string' || !entry.id || entries.has(entry.id)) throw new Error('CATALOG_FORMAT');
-    if (typeof entry.dodo?.catalog_revision !== 'string' || !entry.dodo.catalog_revision) throw new Error('CATALOG_REVISION');
+    if (!catalogToken(entry?.id) || entries.has(entry.id)) throw new Error('CATALOG_FORMAT');
+    if (!catalogToken(entry.dodo?.catalog_revision)) throw new Error('CATALOG_REVISION');
     entries.set(entry.id, entry);
     revisions.add(entry.dodo.catalog_revision);
   }
   if (revisions.size !== 1) throw new Error('CATALOG_REVISION');
+  return { entries, revision: [...revisions][0] };
+}
+
+export function inspectCatalog(response, baseline, current, pending, now) {
+  const { entries, revision } = catalogEntries(response);
   if (!baseline.catalogIds?.length) throw new Error('CATALOG_BASELINE');
-  const revision = [...revisions][0];
   const available = MODEL_IDS.filter((id) => entries.has(id));
   // Validate every present allowlisted entry before committing any changes.
   const models = selectModels(response, available);

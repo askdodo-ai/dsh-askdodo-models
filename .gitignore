@@ -1,3 +1,10 @@
 node_modules/
 dist/
 *.tgz
+.env
+.env.*
+.dsh/
+.credentials/
+credentials.json
+*.key
+*.pem

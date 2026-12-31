@@ -1,10 +1,10 @@
 import { writeFile } from 'node:fs/promises';
 import { CATALOG_URL, selectModels } from '../src/catalog.mjs';
+import { catalogEntries, readPublicCatalog } from '../src/refresh.mjs';
 
 // Maintainer-only, anonymous metadata request. No key, account, chat, or usage endpoint.
-const response = await fetch(CATALOG_URL, { signal: AbortSignal.timeout(30_000), redirect: 'error' });
-if (!response.ok) throw new Error(`Catalog HTTP ${response.status}`);
-const body = await response.json();
+const body = await readPublicCatalog(new AbortController().signal);
+catalogEntries(body);
 const models = selectModels(body);
 const snapshot = {
   source: CATALOG_URL,

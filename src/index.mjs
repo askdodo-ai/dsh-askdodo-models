@@ -41,6 +41,7 @@ export function apply(ctx, config) {
   let controller;
   let task;
   const failures = new WeakMap();
+  const stepSelections = new WeakMap();
   const profile = () => rowProfile(config);
   const automatic = (value = profile()) => config.provider === ROUTE && value.api === 'openai-completions'
     && value.baseURL === ENDPOINT && isDeepStrictEqual(clean(value.models), clean(bundled));
@@ -98,18 +99,28 @@ export function apply(ctx, config) {
     return task;
   };
 
-  const status = () => [
-    `AskDodo Models: ${automatic() ? state : 'paused-user-config'}`,
-    `Models / 型号: ${current.models.length}/7 · Updated / 有效时间: ${lastSuccess ?? baseline.retrievedAt}`,
+  const status = () => {
+    const auto = automatic();
+    const count = auto ? current.models.length : profile().models?.length ?? 0;
+    return [
+    `AskDodo Models: ${auto ? state : 'paused-user-config'}`,
+    auto ? `Models / 型号: ${count}/7 · Updated / 有效时间: ${lastSuccess ?? baseline.retrievedAt}` : `Models / 型号: ${count}`,
     'Anonymous metadata only / 仅匿名目录，不验证 Key 或余额。',
-    automatic() ? (state === 'offline-or-invalid' ? 'Offline or invalid response; previous list retained. / 离线或目录异常，已保留有效列表。' : `Refresh / 刷新: startup + 30 min · ${lastChecked ?? 'pending / 等待中'}`)
+    auto ? (state === 'offline-or-invalid' ? 'Offline or invalid response; previous list retained. / 离线或目录异常，已保留有效列表。' : `Refresh / 刷新: startup + 30 min · ${lastChecked ?? 'pending / 等待中'}`)
       : 'Automatic updates paused for your model/endpoint/protocol overrides; your native settings are unchanged. / 检测到自定义型号、地址或协议，已暂停自动更新并保留原生配置。',
-    pending ? 'Possible removal awaits a second complete changed-revision catalog after five minutes; current choices are retained. / 疑似下线等待至少五分钟后的第二份完整新版本目录确认，暂保留当前选项。' : '',
-    retired.length ? `Confirmed absent: ${retired.join(', ')}. Keep drafts and select another model manually. / 已确认目录缺失，请保留草稿并手选其他型号。` : '',
-  ].filter(Boolean).join('\n');
+    auto && pending ? 'Possible removal awaits a second complete changed-revision catalog after five minutes; current choices are retained. / 疑似下线等待至少五分钟后的第二份完整新版本目录确认，暂保留当前选项。' : '',
+    auto && retired.length ? `Confirmed absent: ${retired.join(', ')}. Keep drafts and select another model manually. / 已确认目录缺失：${retired.join(', ')}。请保留草稿并手选其他型号。` : '',
+    ].filter(Boolean).join('\n');
+  };
 
-  ctx.on('agent/error', ({ agent, error }) => {
-    if (agent.model.current()?.provider !== ROUTE) return;
+  // Attribute errors to the captured step selection, not a model the user may select mid-request.
+  ctx.on('agent/pre-step', ({ agent, turn, step, modelSelection }, next) => {
+    stepSelections.set(agent, { turn, step, provider: modelSelection.provider });
+    return next();
+  });
+  ctx.on('agent/error', ({ agent, turn, step, error }) => {
+    const selection = stepSelections.get(agent);
+    if (selection?.turn !== turn || selection.step !== step || selection.provider !== ROUTE) return;
     try { failures.set(agent, { category: failureCategory(error), at: new Date().toISOString() }); } catch { /* diagnostics must never disrupt the agent */ }
   });
   ctx.inject(['commands'], (child) => {
@@ -119,7 +130,7 @@ export function apply(ctx, config) {
         input: { hint: '[status | refresh | help]' }, recordInput: false,
         handler: async ({ agent, rawInput, signal }) => {
           const action = rawInput.trim();
-          if (!['', 'status', 'refresh', 'help'].includes(action)) return { kind: 'error', text: 'Use /askdodo [status | refresh | help]. Do not enter an API key here. / 请勿在命令中填写 Key。' };
+          if (!['', 'status', 'refresh', 'help'].includes(action)) return { kind: 'error', text: 'Use /askdodo [status | refresh | help]. Do not enter an API key here. / 请使用 /askdodo [status | refresh | help]，勿在命令中填写 Key。' };
           if (action === 'refresh') await refresh(signal);
           const failure = failures.get(agent);
           const guidance = failure ? `Last local failure / 本会话最近故障: ${failure.category} (${failure.at})\n${RECOVERY[failure.category]}`
