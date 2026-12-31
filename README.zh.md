@@ -4,11 +4,15 @@
 
 在 DSH 原有模型选择器中选择 AskDodo 聊天模型，继续编程和写文案。插件新增独立的 AskDodo 提供商，预置地址、协议和模型列表，沿用原输入框、会话、工具与权限控制。
 
-当前为面向 **DSH 0.4.0-rc.2** 的本地预览版，尚未发布到 npm，也未上架 DSH 插件目录。真实推理、编程工具往返以及 Desktop/Web 界面仍待验收。
+以面向 **DSH 0.4.0-rc.2** 的本地预览包交付，尚未发布到 npm，也未上架 DSH 插件目录。已在 Web 检查安装、保存示例凭据和原生选择器切换。各型号实际表现取决于模型服务、账户权限和具体任务；Desktop 和高风险自动化尚未实测。
 
 ## 安装本地包
 
-使用该版 DSH 要求的 Node.js `^24.22.3 || >=26.13.1`，并先安装 DSH CLI。安装前核对包的来源、版本和兼容性。初次体验建议使用独立 profile；Desktop 与 Web 可能使用不同 profile，应安装到实际启动的那一份。
+在 DSH 中打开「插件 → 添加插件」，输入收到的 `.tgz` 文件在 **DSH 宿主上的本机绝对路径**，核对来源、版本和兼容性后安装，按需启用。平台兼容性和重启按宿主提示处理。远程 Web 宿主需要将包放在宿主上，你自己电脑的路径不会自动传到远端。管理员可能限制安装插件。
+
+初次体验建议使用独立 profile；Desktop 与 Web 可能使用不同 profile，应安装到实际启动的那一份。
+
+CLI 是备选方式。使用该版 DSH 要求的 Node.js `^24.22.3 || >=26.13.1`，并先安装 DSH CLI。
 
 如果尚无同名的 `askdodo-lab` profile，在收到的 tarball 所在目录执行以下命令。第一条用于初始化 Web profile；已有同名 profile 时跳过，避免重置：
 
@@ -18,7 +22,7 @@ dsh plugin --profile askdodo-lab add ./dsh-askdodo-0.1.0.tgz
 dsh --profile askdodo-lab
 ```
 
-按需在「插件」中启用，只有 DSH 提示时才重启。管理员可能限制安装插件。
+按需在「插件」中启用，只有 DSH 提示时才重启。
 
 如果从可信的本仓库源码打包，在源码目录执行：
 
@@ -31,9 +35,12 @@ npm pack
 
 ## 配置并选择模型
 
-1. 登录 [AskDodo API Keys](https://askdodo.com/askdodo-api/keys/)，创建专用 Key，或使用已有 Key。
-2. 打开「设置 → 模型 → AskDodo」，将 Key 粘贴到原生 API 密钥框并保存。无需填写地址、协议或模型 ID。以后在同一处更换或清除密钥。
-3. 初次体验先新建空白会话，在输入框旁选择 AskDodo 模型，再发送任务。标有 **Abliterated** 的模型可以作为编程和写作的主模型。
+1. 首次启动时，「Get started → Add API Key」可能弹出 DeepSeek 官方密钥表单。请选择 **Configure later**，**绝不能在该表单填写 AskDodo Key**。
+2. 登录 [AskDodo API Keys](https://askdodo.com/askdodo-api/keys/)，创建专用 Key，或使用已有 Key。
+3. 打开左下角「Account menu → Settings → Models → AskDodo → Edit」，在 **API key** 中填写密钥，再点 **Apply**。无需填写地址、协议或模型 ID。以后在同一处更换或清除密钥。
+4. 初次体验先新建空白会话，打开输入框旁的模型选择器，搜索 **Abliterated、Full 或 Limited**，选择 AskDodo 模型后发送任务。也可使用 DSH 原生 **`/model`** 命令。标有 **Abliterated** 的模型可以作为编程和写作的主模型。
+
+尚未配置 Key 时，选择器可能显示 **No models available**。请先按上述路径完成 AskDodo 配置，再选择模型。
 
 独立提供商 ID 为 `askdodo-models`，也支持 DSH 原生环境变量后备 `ASKDODO_MODELS_API_KEY`。
 
@@ -69,7 +76,7 @@ npm pack
 
 ## 在 DSH 内阅读说明
 
-打开「插件 → 已安装 → AskDodo → 概述」。DSH 正式支持的包详情阅读器会展示安装包自带的说明，有对应语言时按当前界面语言显示。它读取本地包文档，不读取仓库最新 README。加载失败时点「重试」，或阅读 tarball 附带的 README，无需额外的自定义插件页面。
+打开「插件 → 已安装 → AskDodo → 概述」，阅读安装包自带的说明，有对应语言时按当前界面语言显示。它读取本地包文档，不读取仓库最新 README。加载失败时点「重试」，或阅读 tarball 附带的 README。
 
 ## 恢复与卸载
 

@@ -4,11 +4,15 @@ English | [中文](README.zh.md)
 
 Use AskDodo chat models from the existing DSH model picker for coding and copywriting. The plugin adds an independent AskDodo provider with its endpoint, protocol and model list. Use the same composer, conversation, tools and permission controls.
 
-This is a local preview for **DSH 0.4.0-rc.2**. It has not been published to npm or listed in the DSH plugin directory. Live inference, coding tool round trips and Desktop/Web acceptance still need verification.
+Delivered as a local preview package for **DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. Installation, saving a sample credential and switching models in the native picker have been checked in Web. Each model's actual performance depends on its service, account access and the task. Desktop and high-risk automation have not been tested.
 
 ## Install a local package
 
-Use Node.js `^24.22.3 || >=26.13.1`, as required by this DSH version, and an installed DSH CLI. Check the package's source, version and compatibility before installing. Use a separate profile to try it; Desktop and Web may use different profiles. Install into the profile you actually launch.
+In DSH, open **Plugins → Add plugin**, enter the supplied `.tgz` file's **absolute path on the host running DSH**, review its source, version and compatibility, and install. Enable it if needed and follow the host's platform or restart prompts. A remote Web host needs the package on that host; a path on your own computer is not automatically available there. An administrator may restrict installation.
+
+Use a separate profile to try it; Desktop and Web may use different profiles. Install into the profile you actually launch.
+
+The CLI is an alternative. Use Node.js `^24.22.3 || >=26.13.1`, as required by this DSH version, and an installed DSH CLI.
 
 For a new profile named `askdodo-lab`, run the following from the directory containing the supplied tarball. The first command initializes a Web profile; use it only when no profile with that name exists. If you have already created it, skip the first command:
 
@@ -18,7 +22,7 @@ dsh plugin --profile askdodo-lab add ./dsh-askdodo-0.1.0.tgz
 dsh --profile askdodo-lab
 ```
 
-Enable the package in **Plugins** if needed. Restart only when DSH requests it. An administrator may restrict plugin installation.
+Enable the package in **Plugins** if needed. Restart only when DSH requests it.
 
 To build a tarball from a trusted checkout of this repository:
 
@@ -31,9 +35,12 @@ Then use the local installation command above. No registry installation by packa
 
 ## Set up and choose a model
 
-1. Sign in to [AskDodo API Keys](https://askdodo.com/askdodo-api/keys/) and create a dedicated key, or use your existing key.
-2. In **Settings → Models**, open **AskDodo**. Paste the key into the native API key field and save. You do not need to enter an endpoint, protocol or model IDs. You can later replace or clear the key through the same native controls.
-3. Start an empty conversation for your first try. Choose an AskDodo model beside the composer, then send a task. An **Abliterated** model can be your primary model for both coding and writing.
+1. On first launch, **Get started → Add API Key** may open the official DeepSeek form. Choose **Configure later**. **Never enter an AskDodo key into that form.**
+2. Sign in to [AskDodo API Keys](https://askdodo.com/askdodo-api/keys/) and create a dedicated key, or use your existing key.
+3. Open the lower-left **Account menu → Settings → Models → AskDodo → Edit**. Enter the key in **API key**, then select **Apply**. You do not need to enter an endpoint, protocol or model IDs. You can later replace or clear the key through the same native controls.
+4. Start an empty conversation for your first try. Open the model picker beside the composer and search **Abliterated**, **Full** or **Limited**, then choose an AskDodo model and send a task. You can also use DSH's native **`/model`** command. An **Abliterated** model can be your primary model for both coding and writing.
+
+Before a key is configured, the picker may show **No models available**. Finish the AskDodo configuration above before choosing a model.
 
 The independent provider ID is `askdodo-models`; it also accepts `ASKDODO_MODELS_API_KEY` as a DSH-native environment fallback.
 
@@ -69,7 +76,7 @@ Ask to save only when ready, for example: “Save a separate campaign-v2.md; ask
 
 ## Read these instructions inside DSH
 
-Open **Plugins → Installed → AskDodo → Overview**. DSH's supported package-detail reader displays the instructions included in the installed package, in the current interface language where available. It reads local package documents, not the repository's latest README. If loading fails, use **Retry** or read the README shipped with the tarball. This does not require a custom plugin page.
+Open **Plugins → Installed → AskDodo → Overview** to read the instructions included in the installed package, in the current interface language where available. It reads local package documents, not the repository's latest README. If loading fails, use **Retry** or read the README shipped with the tarball.
 
 ## Recover or remove
 
