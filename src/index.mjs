@@ -130,7 +130,7 @@ export function apply(ctx, config) {
         input: { hint: '[status | refresh | help]' }, recordInput: false,
         handler: async ({ agent, rawInput, signal }) => {
           const action = rawInput.trim();
-          if (!['', 'status', 'refresh', 'help'].includes(action)) return { kind: 'error', text: 'Use /askdodo [status | refresh | help]. Do not enter an API key here. / 请使用 /askdodo [status | refresh | help]，勿在命令中填写 Key。' };
+          if (!['', 'status', 'refresh', 'help'].includes(action)) return { kind: 'error', text: 'AskDodo Models: invalid-command\nUse /askdodo [status | refresh | help]. Do not enter an API key here. / 请使用 /askdodo [status | refresh | help]，勿在命令中填写 Key。' };
           if (action === 'refresh') await refresh(signal);
           const failure = failures.get(agent);
           const guidance = failure ? `Last local failure / 本会话最近故障: ${failure.category} (${failure.at})\n${RECOVERY[failure.category]}`

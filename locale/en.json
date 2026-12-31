@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AskDodo Models",
-    "description": "Choose AskDodo models with guarded public catalog updates. Configure your key in Settings → Models → AskDodo; optional /askdodo shows local recovery guidance.",
+    "description": "Use the native model picker: search Abliterated, Full or Limited. Set your key in Settings → Models → AskDodo. No AskDodo CLI is needed; /askdodo offers optional local help.",
     "detail": "README.md"
   }
 }
