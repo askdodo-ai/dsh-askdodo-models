@@ -1,6 +1,6 @@
 # 插件目录投稿草稿
 
-这是 AskDodo Models 的投稿准备材料，尚未投稿，也不表示已收录。当前交付方式是本地 `.tgz`；仓库推送、公开仓库、发布包和向第三方投稿分别需要相应授权。操作演示见 [demo.md](demo.md)，本地包交付见 [packaging.md](packaging.md)。
+AskDodo Models 的仓库是 [askdodo-ai/dsh-askdodo](https://github.com/askdodo-ai/dsh-askdodo)，当前为私有仓库与本地 `.tgz` 预览，尚未收录。操作演示见 [demo.md](demo.md)，本地包交付见 [packaging.md](packaging.md)。
 
 ## 待满足的条件
 
@@ -11,17 +11,17 @@
 - 说明与代码一致，分类使用 `model`，不承诺未经验证的模型、平台或安全效果。
 - 本地包、安装说明和实际兼容版本一致；若无法从源码安装，先取得分发授权并准备符合目录规则的 GitHub Release `.tgz`。
 
-当前 `private: true`、`UNLICENSED` 不是公开分发许可。公开范围、使用与分发授权、维护者身份以及实际仓库地址都确认后，才决定是否公开或投稿。此文档不触发这些动作。
+公开与分发授权明确后再安排投稿。当前 `private: true`、`UNLICENSED` 仍需在公开交付前由维护者确认。
 
 ## 待提交的单一条目
 
-确认仓库身份确为 `askdodo-ai/dsh-askdodo` 后，候选文件路径是：
+条目文件路径：
 
 ```text
 data/plugins/askdodo-ai__dsh-askdodo.yml
 ```
 
-以下仅为草稿，不要把本文件或注释当作条目提交：
+候选 YAML：
 
 ```yaml
 url: https://github.com/askdodo-ai/dsh-askdodo
@@ -32,7 +32,7 @@ description:
   zh: '将 AskDodo 聊天模型接入 DeepSeek Harness 原生模型选择器。'
 ```
 
-投稿只改自己的 YAML 条目，不手改目录生成的 README。`icon` 可省略；如以后添加，须为 GitHub 托管的位图。`tarball` 仅在已获批准并确有 GitHub Release 附件时填写实际 HTTPS `.tgz` 链接。带版本文件名应固定到对应 tag，不能把未来或尚不存在的地址写成可下载来源。以上字段与路径规则依据同一份[贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)，核对日期为 2026-12-31。
+只维护自己的 YAML 条目，目录 README 由其生成流程维护。可选 `icon` 使用 GitHub 托管的位图；可选 `tarball` 使用实际可下载的 GitHub Release HTTPS `.tgz`。带版本文件名固定到对应 tag。以上字段与路径规则依据同一份[贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)，核对日期为 2026-12-31。
 
 ## 截图与演示材料
 
@@ -48,4 +48,4 @@ description:
 
 ## 投稿前最后一遍
 
-由拥有公开与投稿权限的人确认最终 YAML、仓库和下载链接、演示材料与授权范围。核查该目录是否已有同一插件条目；完成其当前校验后再决定是否提出 PR。本地校验通过也不代表维护者已接受或完成安全审查。本文不创建 PR、提交评论或执行发布。
+核对最终 YAML、公开仓库、实际下载链接和演示材料，并检查目录是否已有同一插件条目。通过当前条目校验后交由目录维护者评审；收录不等于安全审查。
