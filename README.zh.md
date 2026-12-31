@@ -4,7 +4,7 @@
 
 在 DSH 原有模型选择器中选择 AskDodo 聊天模型，继续编程和写文案。插件新增独立的 AskDodo 提供商，预置地址、协议和模型列表，沿用原输入框、会话、工具与权限控制。
 
-**0.2.1 是面向 DSH 0.4.0-rc.2 的私有本地预览版**，尚未发布到 npm，也未上架 DSH 插件目录。0.2.0 基线已完成干净 Web 安装、原生 Key/模型配置、小型编程修复与连续文案任务，并核对模拟目录和中断恢复。已检查 Desktop 启动与客户端加载；0.2.1 完整 Desktop GUI 验收正在进行，高风险自动化尚未达成验收条件。各型号实际表现取决于模型服务、账户权限和具体任务。
+**0.2.1 是面向 DSH 0.4.0-rc.2 的私有本地预览版**，尚未发布到 npm，也未上架 DSH 插件目录。隔离 macOS Desktop 已核对安装启用、保存虚构示例值、重启后七款目录、搜索 Abliterated（5）/Full（6）/Limited（1）、选择 GLM、`/askdodo status` 显示 current 7/7，以及切换 Kimi。另一独立 DSH 0.4.0-rc.2 环境通过标准环境变量使用真实 Key 直连流式接口：四次编程诊断读取真实文件与 TypeError，建议以 0 为初值且未修改文件，两轮文案也已通过。这些真实请求并非从 Desktop 发送；此前干净 Web 的编程修复、模拟目录和中断恢复另有验收。高风险自动化尚未达成验收条件，各型号实际表现仍取决于模型服务、账户权限和具体任务。
 
 **无需安装 AskDodo CLI。** 安装此包，在 DSH 配置 Key、选择模型后，直接使用原输入框即可。
 
@@ -138,4 +138,4 @@ dsh plugin --profile askdodo-lab remove dsh-askdodo
 
 ## 仓库资料
 
-私有仓库另有[演示步骤](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[本地打包说明](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)和[市场投稿草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限；它们不是安装包的使用前提，草案也不代表已经发布或收录。凭据边界、依赖审查范围和私下反馈方式见 [SECURITY.md](SECURITY.md)。
+私有仓库另有[演示步骤](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[安全审查](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/security-review.md)、[本地打包说明](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)和[市场投稿草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限；它们不是安装包的使用前提，草案也不代表已经发布或收录。凭据边界、依赖审查范围和私下反馈方式见 [SECURITY.md](SECURITY.md)。
