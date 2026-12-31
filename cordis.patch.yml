@@ -2,7 +2,7 @@
 # Anonymous catalog metadata does not verify credentials or inference compatibility.
 - insert:
     - id: askdodo-models-provider
-      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      name: dsh-askdodo
       config:
         provider: askdodo-models
         displayName: AskDodo

@@ -11,9 +11,9 @@ export const MODEL_IDS = Object.freeze([
 
 export const CATALOG_URL = 'https://gateway.askdodo.com/v1/api-models?type=text';
 
-export function selectModels(response) {
+export function selectModels(response, ids = MODEL_IDS) {
   if (!Array.isArray(response?.data)) throw new Error('Catalog must contain a data array');
-  return MODEL_IDS.map((id) => {
+  return ids.map((id) => {
     const matches = response.data.filter((model) => model.id === id);
     if (matches.length !== 1) throw new Error(`Expected one catalog entry for ${id}; review missing or duplicate IDs`);
     const model = matches[0];
@@ -37,6 +37,17 @@ export function selectModels(response) {
   });
 }
 
+export function modelProfiles(models) {
+  return models.map(({ id, name, dodo }) => ({
+    id,
+    name: `${name} · ${{ full: 'Full', limited: 'Limited' }[dodo.uncensored_level] ?? 'Unspecified'}`,
+    contextWindow: dodo.context_window,
+    maxTokens: dodo.max_output_tokens,
+    input: dodo.vision ? ['text', 'image'] : ['text'],
+    reasoningEfforts: false,
+  }));
+}
+
 export function renderPatch(catalog) {
   const models = selectModels({ data: catalog.models });
   const lines = [
@@ -44,7 +55,7 @@ export function renderPatch(catalog) {
     '# Anonymous catalog metadata does not verify credentials or inference compatibility.',
     '- insert:',
     '    - id: askdodo-models-provider',
-    "      name: '@deepseek-ai/dsh-llm-pi-ai/provider'",
+    '      name: dsh-askdodo',
     '      config:',
     '        provider: askdodo-models',
     '        displayName: AskDodo',
