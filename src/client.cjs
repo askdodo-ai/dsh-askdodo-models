@@ -39,9 +39,13 @@ function interruptedText(binding) {
   const entries = binding.eventSource.getSnapshot().entries;
   let provider;
   let candidate;
+  let previousSeq;
   for (const entry of entries) {
     if (entry.type !== 'event') continue;
     const event = entry.event;
+    if (!Number.isSafeInteger(event.seq)) { provider = undefined; candidate = undefined; previousSeq = undefined; continue; }
+    if (previousSeq !== undefined && event.seq !== previousSeq + 1) { provider = undefined; candidate = undefined; }
+    previousSeq = event.seq;
     if (event.type === 'request/header') provider = event.data.header?.config?.provider;
     if (event.type !== 'assistant/attempt' || provider !== 'askdodo-models' || !Array.isArray(event.data.stream)) continue;
     const failed = event.data.stream.some((record) => record.type === 'chunk' && record.chunk?.type === 'finish'
@@ -130,7 +134,9 @@ exports.apply = (ctx) => {
   ctx.inject(['commandUi'], (scope) => {
     scope.on('command/executed', (sessionId, commandName, outcome) => {
       if (commandName !== 'askdodo' || typeof outcome.text !== 'string' || !outcome.text) return;
-      update({ text: outcome.text, sessionId, binding: ctx.get('sessions')?.binding(sessionId) });
+      const entry = { text: outcome.text, sessionId, binding: ctx.get('sessions')?.binding(sessionId) };
+      // A long-running refresh may settle after navigation; never reopen its old conversation.
+      if (matchesCurrent(entry)) update(entry);
     });
   });
   ctx.inject(['uiSession'], (scope) => {
