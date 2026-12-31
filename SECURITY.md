@@ -1,10 +1,10 @@
 # Security and private reporting
 
-This is a private, unpublished preview for DSH `0.4.0-rc.2`. `private: true` and `UNLICENSED` are intentional. There is no automatic publishing or install script.
+AskDodo Models targets DSH `0.4.0-rc.2` and is licensed under [MIT](LICENSE). Version `0.3.0` is Unreleased. `private: true` currently prevents accidental npm publication. There is no automatic publishing or install script. Historical compatibility and security checks do not constitute a security warranty.
 
 ## Credentials and destinations
 
-Enter the AskDodo key only in DSH's native **Settings → Models → AskDodo** form. The plugin names `ASKDODO_MODELS_API_KEY`; it does not read the credential store, copy keys, validate accounts or query balances. The configured inference destination is `https://gateway.askdodo.com/api/v1`, using the host's pi-ai provider. Editing the native endpoint can change where that host sends credentials and conversation context; only use a destination you trust.
+Use DSH's native **Settings → Models → AskDodo** form or its `ASKDODO_MODELS_API_KEY` environment fallback. The plugin names that credential reference; it does not read the credential store, copy keys, validate accounts or query balances. The native credential backend may store plaintext files such as `.credentials.yaml`. Keep its configuration directory out of version control and use a host you trust. The configured inference destination is `https://gateway.askdodo.com/api/v1`, using the host's pi-ai provider. Editing the native endpoint can change where that host sends credentials and conversation context.
 
 Anonymous metadata fetches go only to `https://gateway.askdodo.com/v1/api-models?type=text`, without a key. They reject redirects, time out after 15 seconds and stop after 2 MiB. Only seven reviewed IDs are admitted. Local names and capacity ceilings are authoritative; remote names, links and arbitrary fields do not become UI or configuration. Offline or invalid data preserves the previous list. Removal uses conservative repeated observations, not a paid availability probe. A compromised catalog can still supply plausible but incorrect allowed metadata; the safeguards cannot prove upstream truth.
 
@@ -22,6 +22,8 @@ On 2026-12-31, an isolated, script-disabled lock resolution of this package's de
 
 ## Report privately
 
-Contact the maintainers of the private `askdodo-ai/dsh-askdodo` repository through your established private team channel. Do not post a public issue or include keys, `.env`, raw sessions, prompts, responses, signed links, personal paths or unredacted logs. Provide the plugin/DSH versions, platform, an error category, and a small fictional reproduction. No public security inbox or response-time commitment is currently declared.
+Use [GitHub private vulnerability reporting](https://github.com/askdodo-ai/dsh-askdodo/security/advisories/new) **if it is enabled for this repository**. GitHub only accepts this route when the repository feature is available, as described in its [reporting guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately). If it is unavailable, contact the repository owner through a private channel you already trust. This document does not claim that the GitHub entry is enabled, that a dedicated email address exists, or that a response-time guarantee is offered.
 
-请私下联系仓库维护者；不要发送真实 Key、会话或原始日志。先提供版本、平台、故障分类和虚构复现即可。
+Do not post vulnerability details in a public issue. Include the affected source commit, plugin/DSH versions, platform, expected behavior, impact and a small fictional reproduction. Exclude keys, `.env`, raw sessions, prompts, responses, signed links, personal paths and unredacted logs. If a key was exposed, revoke or rotate it with its issuer; deleting the latest file does not erase Git history.
+
+请在仓库已启用时使用 GitHub 私下漏洞报告；不可用时，通过已信任的私下渠道联系仓库所有者。不要在公开问题中披露漏洞细节、真实 Key、会话或原始日志。这里只承诺处理方式，不声称已开通报告入口、邮箱或响应时限。

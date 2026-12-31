@@ -1,13 +1,14 @@
 {
   "name": "dsh-askdodo",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "description": "Choose Abliterated models in DSH's native picker to edit code, run commands and write copy. Add your API key in Settings → Models → AskDodo. No AskDodo CLI required.",
   "type": "module",
   "main": "./src/index.mjs",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "icon": "./docs/images/askdodo-models.png",
   "repository": { "type": "git", "url": "git+https://github.com/askdodo-ai/dsh-askdodo.git" },
-  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md", "SECURITY.md", "docs/images/desktop-models.jpg"],
+  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/images/desktop-models.jpg", "docs/images/askdodo-models.png"],
   "exports": {
     ".": "./src/index.mjs",
     "./client": "./lib/client.js",
