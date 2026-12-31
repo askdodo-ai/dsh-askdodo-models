@@ -2,7 +2,8 @@
 const { createElement, useSyncExternalStore } = require('react');
 const { Button, Modal } = require('@deepseek-ai/dsh-client-ui-primitives/client');
 
-exports.name = 'askdodo-models-status';
+// PLUGIN_PACKAGE_NAME is injected from package.json by scripts/build.mjs.
+exports.name = `${PLUGIN_PACKAGE_NAME}-status`;
 exports.inject = ['slots'];
 
 // Localize only our fixed diagnostic copy, never a provider's raw error text.
@@ -130,7 +131,7 @@ exports.apply = (ctx) => {
 
   // A root overlay remains visible even while DSH keeps an otherwise empty session on its hero page.
   ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-    name: 'shell.overlay', id: 'dsh-askdodo.command-result',
+    name: 'shell.overlay', id: `${PLUGIN_PACKAGE_NAME}.command-result`,
   }, StatusDialog));
   ctx.inject(['commandUi'], (scope) => {
     scope.on('command/executed', (sessionId, commandName, outcome) => {

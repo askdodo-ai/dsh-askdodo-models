@@ -2,7 +2,7 @@
 # Anonymous catalog metadata does not verify credentials or inference compatibility.
 - insert:
     - id: askdodo-models-provider
-      name: dsh-askdodo
+      name: "dsh-askdodo-models"
       config:
         provider: askdodo-models
         displayName: AskDodo
