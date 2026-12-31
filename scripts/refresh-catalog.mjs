@@ -8,7 +8,7 @@ const models = selectModels(await response.json());
 const snapshot = {
   source: CATALOG_URL,
   retrievedAt: new Date().toISOString(),
-  qualification: 'Public metadata only; paid inference and coding/writing tool turns are not verified.',
+  qualification: 'This snapshot describes public catalog metadata only; it does not establish inference availability or successful coding/writing tool turns.',
   models,
 };
 await writeFile(new URL('../catalog.json', import.meta.url), `${JSON.stringify(snapshot, null, 2)}\n`);

@@ -1,7 +1,7 @@
 {
   "source": "https://gateway.askdodo.com/v1/api-models?type=text",
   "retrievedAt": "2026-12-31T03:08:39.008Z",
-  "qualification": "Public metadata only; paid inference and coding/writing tool turns are not verified.",
+  "qualification": "This snapshot describes public catalog metadata only; it does not establish inference availability or successful coding/writing tool turns.",
   "models": [
     {
       "id": "glm-5-3-flash-abliterated-u",
