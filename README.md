@@ -4,7 +4,9 @@ English | [中文](README.zh.md)
 
 Use AskDodo chat models from the existing DSH model picker for coding and copywriting. The plugin adds an independent AskDodo provider with its endpoint, protocol and model list. Use the same composer, conversation, tools and permission controls.
 
-Delivered as a local preview package for **DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. Installation, saving a sample credential and switching models in the native picker have been checked in Web. Each model's actual performance depends on its service, account access and the task. Desktop and high-risk automation have not been tested.
+**0.2.1 is a private local preview for DSH 0.4.0-rc.2**, with no npm publication or DSH directory listing. The 0.2.0 baseline completed clean Web installation, native key/model setup, a small coding fix and consecutive copywriting turns; simulated catalog and interruption recovery were also checked. Desktop launch and client loading were checked; full Desktop GUI acceptance of 0.2.1 is in progress. High-risk automation is not qualified. Actual model performance depends on its service, account access and the task.
+
+**No AskDodo CLI is needed.** Install this package, enter the key in DSH, choose a model and use DSH's existing input box.
 
 ## Install a local package
 
@@ -18,7 +20,7 @@ For a new profile named `askdodo-lab`, replace the example absolute path below w
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.1.tgz
 dsh --profile askdodo-lab
 ```
 
@@ -27,12 +29,12 @@ Enable the package in **Plugins** if needed. Restart only when DSH requests it.
 To build a tarball from a trusted checkout of this repository with the required Node.js version:
 
 ```sh
-npm install --ignore-scripts
 npm run build
-npm pack
+npm run check
+npm pack --ignore-scripts
 ```
 
-Then use the local installation command above. No registry installation by package name is available for this preview.
+These commands use Node built-ins; a dependency install is not needed to build this package. For host integration development, `npm install --ignore-scripts` resolves the pinned SDK development peer separately. Then use the local installation command above. No registry installation by package name is available for this preview.
 
 ## Set up and choose a model
 
@@ -42,6 +44,8 @@ Then use the local installation command above. No registry installation by packa
 4. Start an empty conversation for your first try. Open the model picker beside the composer and search **Abliterated**, **Full** or **Limited**, then choose an AskDodo model and send a task. You can also use DSH's native **`/model`** command. An **Abliterated** model can be your primary model for both coding and writing.
 
 Before a key is configured, the picker may show **No models available**. Finish the AskDodo configuration above before choosing a model.
+
+Write coding tasks and copy directly in the normal composer; no AskDodo-specific prompt syntax or second chat window is needed. Use the host's own send/newline controls. If completed multi-line copy is visually joined, use DSH's native “preserve single line breaks” option when the installed host exposes it, or ask for blank-line-separated paragraphs. The plugin does not rewrite input or Markdown.
 
 The independent provider ID is `askdodo-models`; it also accepts `ASKDODO_MODELS_API_KEY` as a DSH-native environment fallback.
 
@@ -53,13 +57,23 @@ Keep keys out of prompts, project files and issue reports. DSH stores saved keys
 
 The preview is restricted to seven selected chat IDs with catalog-declared tool support. These declarations do not establish successful tool turns or guarantee availability. Exact request IDs remain separate from display names.
 
+| Model | Exact request ID | Packaged level / image input |
+| --- | --- | --- |
+| GLM 5.3 Flash Abliterated | `glm-5-3-flash-abliterated-u` | Full / yes |
+| Kimi K3.1 Pro Abliterated | `kimi-k3-1-pro-abliterated-u` | Full / yes |
+| Abliterated Large V2 | `abliterated-large-v2-u` | Full / no |
+| GLM 5.3 Abliterated | `glm-5-3-abliterated-u` | Full / no |
+| Hy4 Abliterated | `hy4-abliterated-u` | Full / yes |
+| DeepSeek V4.1 Flash 1214 Uncensored | `deepseek-v4-1-flash-1214-u` | Full / yes |
+| DeepSeek V4 Pro | `deepseek-v4-pro-u` | Limited / no |
+
 - **Abliterated** appears only when it is part of the catalog model name. It is not inferred from an ID suffix.
 - **Full**, **Limited** and **Unspecified** are separate content-level labels: Full and Limited reflect explicit catalog values; Unspecified means the catalog did not supply a recognized level. Neither a name nor a boolean fills in missing level data.
 - Content levels do not guarantee every request will be accepted, zero retention or additional file access. DSH permissions still apply. Check a model's input capabilities before attaching images.
 
 ## Automatic catalog updates
 
-Version 0.2.0 refreshes public metadata at startup and every 30 minutes, without a key, account lookup or paid request. Only the seven reviewed IDs can enter the list. Names, Full/Limited levels, image support and capacities follow valid metadata; no newly discovered ID is added automatically.
+The plugin refreshes public metadata at startup and every 30 minutes, without a key, account lookup or paid request. Only the seven reviewed IDs can enter the list. Display names stay fixed to their reviewed local identities; remote names and arbitrary fields are not trusted as UI. Valid Full/Limited levels, image support and capacities can update within reviewed capacity ceilings. Larger capacity changes or a new thinking contract require maintainer review; no newly discovered ID is added automatically.
 
 Offline, malformed, empty or unsafe partial responses preserve the last accepted list in memory. A restarted host begins with the packaged list. Possible removals keep current choices until a second consistent changed-revision catalog confirms the same missing IDs at least five minutes later. Removal checks also require a plausibly complete catalog (at least 80% of the packaged catalog's total count); this conservative rule can defer removal when the service changes its catalog substantially. An empty replacement is rejected. Once absence is confirmed, that ID is no longer offered by this runtime. Drafts and historical names remain with DSH; choose another model explicitly. The plugin never substitutes another ID.
 
@@ -77,7 +91,7 @@ If interrupted text disappears from the normal chat, open `/askdodo` in the same
 
 Commands are optional and need no extra setup. Automatic diagnostics retain only a finite error category and time in memory per live Agent; this plugin does not capture response streams or keys. Explicitly viewed interrupted text stays only in the open dialog. DSH's existing session log and normal command outcome events remain under the host's control. If another plugin owns the command name, use this guide; the optional diagnostic command is not required for models to work.
 
-Upgrading from 0.1.0 preserves provider `askdodo-models`, row `askdodo-models-provider` and credential reference `ASKDODO_MODELS_API_KEY`. Install the new local package in the same profile. Existing explicit model/endpoint/protocol overrides remain in force.
+Upgrading from 0.1.0 or 0.2.0 preserves provider `askdodo-models`, row `askdodo-models-provider` and credential reference `ASKDODO_MODELS_API_KEY`. Install the new local package in the same profile. Existing explicit model/endpoint/protocol overrides remain in force. Model refresh notifications reload the host's native picker; they do not clear your overrides or choose a replacement.
 
 Current availability and prices are available in the [AskDodo text-model catalog](https://gateway.askdodo.com/v1/api-models?type=text). This preview does not display prices or balances. Usage is metered in AskDodo Credits; input, output and any cache charges follow the selected model's current terms. A tool loop can make several inference requests. Stopping a response may still incur charges. Review [Usage](https://askdodo.com/askdodo-api/usage/) when needed. The plugin adds no paid confirmation layer; sending a task uses DSH's normal request and permission flow.
 
@@ -121,3 +135,7 @@ dsh plugin --profile askdodo-lab remove dsh-askdodo
 ```
 
 Clearing a saved key, uninstalling the package and revoking the key on AskDodo are separate actions. Remove or revoke only the credential you intend to retire; other features may share it. Existing providers and conversation history remain under DSH's control.
+
+## Repository material
+
+The private repository contains a [demo walkthrough](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md), [local packaging notes](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md) and [marketplace submission draft](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md). These repository documents may require access and are not prerequisites for using the installed package. No draft is a publication or listing. Read [SECURITY.md](SECURITY.md) for credential boundaries, dependency-review limits and private reporting.

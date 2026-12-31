@@ -7,7 +7,7 @@
   "main": "./src/index.mjs",
   "license": "UNLICENSED",
   "repository": { "type": "git", "url": "git+https://github.com/askdodo-ai/dsh-askdodo.git" },
-  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md"],
+  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md", "SECURITY.md"],
   "exports": {
     ".": "./src/index.mjs",
     "./client": "./lib/client.js",

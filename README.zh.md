@@ -4,7 +4,9 @@
 
 在 DSH 原有模型选择器中选择 AskDodo 聊天模型，继续编程和写文案。插件新增独立的 AskDodo 提供商，预置地址、协议和模型列表，沿用原输入框、会话、工具与权限控制。
 
-以面向 **DSH 0.4.0-rc.2** 的本地预览包交付，尚未发布到 npm，也未上架 DSH 插件目录。已在 Web 检查安装、保存示例凭据和原生选择器切换。各型号实际表现取决于模型服务、账户权限和具体任务；Desktop 和高风险自动化尚未实测。
+**0.2.1 是面向 DSH 0.4.0-rc.2 的私有本地预览版**，尚未发布到 npm，也未上架 DSH 插件目录。0.2.0 基线已完成干净 Web 安装、原生 Key/模型配置、小型编程修复与连续文案任务，并核对模拟目录和中断恢复。已检查 Desktop 启动与客户端加载；0.2.1 完整 Desktop GUI 验收正在进行，高风险自动化尚未达成验收条件。各型号实际表现取决于模型服务、账户权限和具体任务。
+
+**无需安装 AskDodo CLI。** 安装此包，在 DSH 配置 Key、选择模型后，直接使用原输入框即可。
 
 ## 安装本地包
 
@@ -18,7 +20,7 @@ CLI 是备选方式。使用该版 DSH 要求的 Node.js `^24.22.3 || >=26.13.1`
 
 ```sh
 dsh --profile askdodo-lab --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.0.tgz
+dsh plugin --profile askdodo-lab add /absolute/path/dsh-askdodo-0.2.1.tgz
 dsh --profile askdodo-lab
 ```
 
@@ -27,12 +29,12 @@ dsh --profile askdodo-lab
 如果从可信的本仓库源码打包，使用要求的 Node.js 版本，在源码目录执行：
 
 ```sh
-npm install --ignore-scripts
 npm run build
-npm pack
+npm run check
+npm pack --ignore-scripts
 ```
 
-然后执行上面的本地安装命令。此预览版暂不能直接按包名从注册表安装。
+构建只用 Node 内置能力，无需先安装依赖。开发宿主集成时才单独运行 `npm install --ignore-scripts` 解析固定版本 SDK 开发 peer。然后执行上面的本地安装命令。此预览版暂不能直接按包名从注册表安装。
 
 ## 配置并选择模型
 
@@ -42,6 +44,8 @@ npm pack
 4. 初次体验先新建空白会话，打开输入框旁的模型选择器，搜索 **Abliterated、Full 或 Limited**，选择 AskDodo 模型后发送任务。也可使用 DSH 原生 **`/model`** 命令。标有 **Abliterated** 的模型可以作为编程和写作的主模型。
 
 尚未配置 Key 时，选择器可能显示 **No models available**。请先按上述路径完成 AskDodo 配置，再选择模型。
+
+编程任务和文案直接写进 DSH 原输入框，不需要 AskDodo 专用提示词语法，也不用另开聊天窗口。发送与换行沿用宿主操作。若完成后的多行文案在视觉上并成一段，可在当前宿主提供该选项时使用 DSH 原生“保留单换行”，或要求模型用空行分段；插件不改写输入和 Markdown。
 
 独立提供商 ID 为 `askdodo-models`，也支持 DSH 原生环境变量后备 `ASKDODO_MODELS_API_KEY`。
 
@@ -53,13 +57,23 @@ npm pack
 
 预览版限定七个目录声明支持工具的聊天型号 ID。能力声明不能证明真实工具回合成功，也不保证可用性；界面名称与真实请求 ID 分开保留。
 
+| 型号 | 精确请求 ID | 包内等级 / 图片输入 |
+| --- | --- | --- |
+| GLM 5.3 Flash Abliterated | `glm-5-3-flash-abliterated-u` | Full / 支持 |
+| Kimi K3.1 Pro Abliterated | `kimi-k3-1-pro-abliterated-u` | Full / 支持 |
+| Abliterated Large V2 | `abliterated-large-v2-u` | Full / 不支持 |
+| GLM 5.3 Abliterated | `glm-5-3-abliterated-u` | Full / 不支持 |
+| Hy4 Abliterated | `hy4-abliterated-u` | Full / 支持 |
+| DeepSeek V4.1 Flash 1214 Uncensored | `deepseek-v4-1-flash-1214-u` | Full / 支持 |
+| DeepSeek V4 Pro | `deepseek-v4-pro-u` | Limited / 不支持 |
+
 - **Abliterated（破甲）**：仅在目录模型名称明确包含该词时展示，不根据 ID 后缀推断。
 - **Full、Limited、Unspecified**：独立的内容等级。Full 和 Limited 对应目录明确声明的等级；Unspecified 表示目录未给出可识别等级。不根据名称或布尔值补全等级。
 - 内容等级不保证任何请求都能通过，也不代表零留存或更多文件权限。工具仍受 DSH 权限控制。发送图片前，先核对该模型是否支持图片输入。
 
 ## 自动更新目录
 
-0.2.0 在启动时及每 30 分钟刷新公开元数据，不携带 Key，不查询账户，也不发起付费请求。只有七个已审阅的精确 ID 可以进入列表。名称、Full/Limited 等级、视觉能力和容量按有效元数据更新，不会自动加入新发现的 ID。
+插件在启动时及每 30 分钟刷新公开元数据，不携带 Key，不查询账户，也不发起付费请求。只有七个已审阅的精确 ID 可以进入列表。显示名固定为本地已审阅的型号身份，不将远端名称或任意字段直接作为界面内容。有效的 Full/Limited 等级、视觉能力和容量可在已审阅的容量上限内更新；更大容量或新的思考参数契约需维护者复核，不会自动加入新发现的 ID。
 
 离线、格式错误、空响应或不安全的部分响应会保留内存中最近有效的列表；宿主重启后先使用包内列表。疑似下线时先保留当前选项，只有至少五分钟后的第二份一致新修订目录仍缺少相同 ID，才确认目录缺失。下线检查还要求目录条目数不少于包内全目录总数的 80%；服务大幅调整目录时，这项保守规则可能推迟下线确认。全空替换会被拒绝。确认缺失后，本次运行不再提供该 ID；草稿和历史名称仍由 DSH 保留，请手动选择其他型号。插件不会替换成另一个 ID。
 
@@ -77,7 +91,7 @@ npm pack
 
 命令不是使用前提，也无需额外配置。自动诊断只在内存中按当前 Agent 保留有限故障分类和时间，不捕获响应流或 Key；显式查看的中断正文只留在当前弹窗中。DSH 自身已有会话日志和正常命令结果事件仍由宿主管理。若命令名已被其他插件占用，可直接按本文排查，模型使用不依赖诊断命令。
 
-从 0.1.0 升级保留提供商 `askdodo-models`、行 `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`。在同一 profile 安装新本地包即可，已有明确的型号、地址或协议覆盖继续生效。
+从 0.1.0 或 0.2.0 升级保留提供商 `askdodo-models`、行 `askdodo-models-provider` 和凭据引用 `ASKDODO_MODELS_API_KEY`。在同一 profile 安装新本地包即可，已有明确的型号、地址或协议覆盖继续生效。目录刷新通知只让原生选择器重新读取列表，不清理你的覆盖配置，也不替你选择型号。
 
 实时可用性和价格请查 [AskDodo 文本模型目录](https://gateway.askdodo.com/v1/api-models?type=text)。此预览版不展示价格或余额。实际使用按 AskDodo Credits 计费，输入、输出和缓存费用以所选模型当前条款为准。一次工具循环可能触发多次推理，停止回复仍可能产生费用。需要时查看[用量](https://askdodo.com/askdodo-api/usage/)。插件没有额外的付费确认层，发送任务沿用 DSH 原生请求与权限流程。
 
@@ -121,3 +135,7 @@ dsh plugin --profile askdodo-lab remove dsh-askdodo
 ```
 
 清除本地密钥、卸载插件和在 AskDodo 撤销 Key 是三个独立动作。只处理准备停用的凭据，其他功能可能共用它。其他提供商和历史会话仍由 DSH 管理。
+
+## 仓库资料
+
+私有仓库另有[演示步骤](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/demo.md)、[本地打包说明](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/packaging.md)和[市场投稿草案](https://github.com/askdodo-ai/dsh-askdodo/blob/main/docs/marketplace.md)。访问可能需要仓库权限；它们不是安装包的使用前提，草案也不代表已经发布或收录。凭据边界、依赖审查范围和私下反馈方式见 [SECURITY.md](SECURITY.md)。
