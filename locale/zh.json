@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AskDodo Models",
-    "description": "原生选择器搜索 Abliterated（破甲）、Full 或 Limited。到设置 → 模型 → AskDodo 配置 Key，无需 AskDodo CLI；可选 /askdodo 查看本地指引。",
+    "description": "在 DSH 原生选择器中选 Abliterated（破甲）模型，改代码、跑命令、写文案。到「设置 → 模型 → AskDodo」填写 API Key，无需 AskDodo CLI。",
     "detail": "README.zh.md"
   }
 }

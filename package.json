@@ -2,12 +2,12 @@
   "name": "dsh-askdodo",
   "version": "0.2.2",
   "private": true,
-  "description": "AskDodo Models in the native DSH model picker. Configure your key in Settings → Models → AskDodo.",
+  "description": "Choose Abliterated models in DSH's native picker to edit code, run commands and write copy. Add your API key in Settings → Models → AskDodo. No AskDodo CLI required.",
   "type": "module",
   "main": "./src/index.mjs",
   "license": "UNLICENSED",
   "repository": { "type": "git", "url": "git+https://github.com/askdodo-ai/dsh-askdodo.git" },
-  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md", "SECURITY.md"],
+  "files": ["cordis.patch.yml", "catalog.json", "locale", "src", "lib", "scripts", "README.md", "README.zh.md", "SECURITY.md", "docs/images/desktop-models.jpg"],
   "exports": {
     ".": "./src/index.mjs",
     "./client": "./lib/client.js",
@@ -23,7 +23,7 @@
     "check": "node scripts/build.mjs --check",
     "catalog:refresh": "node scripts/refresh-catalog.mjs"
   },
-  "keywords": ["dsh-plugin", "deepseek-harness", "askdodo", "models"],
+  "keywords": ["dsh-plugin", "deepseek-harness", "askdodo", "models", "abliterated", "coding", "copywriting"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {

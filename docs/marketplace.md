@@ -1,51 +1,54 @@
-# 插件目录投稿草稿
+# AskDodo Models：插件目录介绍草稿
 
-AskDodo Models 的仓库是 [askdodo-ai/dsh-askdodo](https://github.com/askdodo-ai/dsh-askdodo)，当前为私有仓库与本地 `.tgz` 预览，尚未收录。操作演示见 [demo.md](demo.md)，本地包交付见 [packaging.md](packaging.md)。
+在 DeepSeek Harness 原生模型选择器中选 Abliterated（破甲）模型，改代码、运行命令和写文案。安装并启用后，到「设置 → 模型 → AskDodo」填入 [AskDodo API Key](https://askdodo.com/askdodo-api/keys/)，无需安装 AskDodo CLI。
 
-## 待满足的条件
+当前为私有仓库与本地 `.tgz` 预览，尚未公开发布或收录。本页提供未来投稿文案。现在可按 [README 安装](../README.zh.md)，或查看[原生界面演示](demo.md)。模型使用 DSH 原有工具与权限。Abliterated 是目录名称标签，不承诺所有请求都会被接受。
 
-对照 [awesome-dsh-plugin 当前贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)，在实际投稿当天重新核对：
+## 卡片短句
 
-- 仓库经授权公开、可匿名访问，创建已满一天，代码可用且持续维护，并有 `dsh-plugin` topic。
-- `package.json` 的 `dsh.bundle.patch` 指向有效 patch；只有 `dsh.client` 不足以安装。
-- 说明与代码一致，分类使用 `model`，不承诺未经验证的模型、平台或安全效果。
-- 本地包、安装说明和实际兼容版本一致；若无法从源码安装，先取得分发授权并准备符合目录规则的 GitHub Release `.tgz`。
+标题保持 **AskDodo Models**。卡片用纯文本展示用途与配置入口。
 
-公开与分发授权明确后再安排投稿。当前 `private: true`、`UNLICENSED` 仍需在公开交付前由维护者确认。
+**中文**：在 DSH 原生选择器中选 Abliterated（破甲）模型，改代码、跑命令、写文案。到「设置 → 模型 → AskDodo」填写 API Key，无需 AskDodo CLI。
 
-## 待提交的单一条目
+**English**: Choose Abliterated models in DSH's native picker to edit code, run commands and write copy. Add your API key in Settings → Models → AskDodo. No AskDodo CLI required.
 
-条目文件路径：
+## 社区目录条目草稿
+
+未来向 model 分类提交一个条目：
 
 ```text
 data/plugins/askdodo-ai__dsh-askdodo.yml
 ```
-
-候选 YAML：
 
 ```yaml
 url: https://github.com/askdodo-ai/dsh-askdodo
 name: askdodo-ai/dsh-askdodo
 category: model
 description:
-  en: 'Adds AskDodo chat models to the native DeepSeek Harness model picker.'
-  zh: '将 AskDodo 聊天模型接入 DeepSeek Harness 原生模型选择器。'
+  en: 'Choose AskDodo Abliterated models in the native DeepSeek Harness picker to edit code, run commands and write copy.'
+  zh: '在 DeepSeek Harness 原生模型选择器中选 AskDodo Abliterated（破甲）模型，改代码、运行命令和写文案。'
 ```
 
-只维护自己的 YAML 条目，目录 README 由其生成流程维护。可选 `icon` 使用 GitHub 托管的位图；可选 `tarball` 使用实际可下载的 GitHub Release HTTPS `.tgz`。带版本文件名固定到对应 tag。以上字段与路径规则依据同一份[贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)，核对日期为 2026-12-31。
+两种语言各用一句话，英文以句点结尾。版本号和模型数量由 README 维护。
 
-## 截图与演示材料
+## 截图与演示
 
-当前条目格式没有必填截图字段；本项目已准备经人工检查的真实 Desktop 界面图，完整步骤见[界面演示](demo.md#真实界面)：
+首图优先展示[原生模型选择器](images/desktop-models.jpg)，让用户先看清在哪里选模型。现有截图来自 0.2.1 独立演示实例。0.2.2 的验证范围另见[兼容性记录](compatibility.md)。
 
-| 图 | 应展示 | 不应出现 |
+| 图 | 展示内容 | 脱敏要求 |
 | --- | --- | --- |
-| [安装](images/desktop-install.jpg) | 包名、版本、启用后的插件状态 | 个人路径、账号、其他项目 |
-| [模型](images/desktop-models.jpg) | AskDodo 分组及原生搜索、选型 | 凭据内容、私人会话 |
-| [状态](images/desktop-status.jpg) | `/askdodo status` 的普通诊断界面 | 推理、工具原文、真实用量或内部记录 |
+| [模型](images/desktop-models.jpg) | AskDodo 分组与原生搜索、选型 | 不含凭据、私人会话或其他项目 |
+| [安装](images/desktop-install.jpg) | 包名、版本和启用状态 | 不含个人路径或账号 |
+| [状态](images/desktop-status.jpg) | `/askdodo status` 的可选本地诊断 | 不含推理或工具原文、真实用量和内部记录 |
 
-更新图片时仍使用未配置真实 AskDodo API Key 的独立演示实例，人工确认脱敏后再替换 `docs/images/`。图片说明须与实际版本相符，不能用设计稿或模拟界面代替真实运行结果。
+只有模型选择器截图随包交付，用于 README 的相对图片。其余图保留在仓库演示中。更新截图时使用未配置真实 AskDodo Key 的独立实例，标注界面版本并人工检查脱敏。
 
-## 投稿前最后一遍
+## 维护者：投稿与分发条件
 
-核对最终 YAML、公开仓库、实际下载链接和演示材料，并检查目录是否已有同一插件条目。通过当前条目校验后交由目录维护者评审；收录不等于安全审查。
+投稿当天重读 [Awesome DSH Plugin 贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)。仓库需经授权公开、可匿名审核、创建满一天，并包含真实可用代码与 `dsh-plugin` topic。安装入口需有有效的 `dsh.bundle.patch`，`dsh.client` 本身不构成可安装组合包。提交单一 YAML 条目，目录 README 由其生成流程维护。
+
+**npm 可选。** [Awesome 目录规则](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)说明发布与否不影响收录。没有 npm 包也可采用 GitHub 来源。若仓库不能从源码安装，需提供可下载的 GitHub Release `.tgz`，用可选 `tarball` 字段指向它。带版本的附件名固定到对应 tag，并在投稿时核对下载可用性。
+
+**私有标记与目录规则分开核对。** [DSH 参考索引生成器](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md#用参考生成器生成索引)会跳过 Git 仓库中声明 `private: true` 的组合包。公开仓库本身不能解除该标记。[npm 也会拒绝发布 `private: true` 的包](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#private)。这是 DSH 参考生成器的规则。社区目录按各自流程审核，npm 仍是可选渠道。
+
+当前清单保留 `private: true`、`UNLICENSED`、包名和兼容范围。公开分发前由维护者确认许可、仓库可见性、包清单和实际渠道。本地打包说明见 [packaging.md](packaging.md)。可选 `icon` 使用符合规则的 GitHub 位图。收录不代表安全背书。规则核对日期：2026-12-31。

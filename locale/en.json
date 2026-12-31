@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AskDodo Models",
-    "description": "Use the native model picker: search Abliterated, Full or Limited. Set your key in Settings → Models → AskDodo. No AskDodo CLI is needed; /askdodo offers optional local help.",
+    "description": "Choose Abliterated models in DSH's native picker to edit code, run commands and write copy. Add your API key in Settings → Models → AskDodo. No AskDodo CLI required.",
     "detail": "README.md"
   }
 }

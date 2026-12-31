@@ -8,7 +8,7 @@
 
 ## 安装并跳过官方 Key
 
-1. 打开全新的 DSH 试用实例。首次向导如显示 **Get started → Add API Key**，选择 **Configure later**。这是 DeepSeek 官方表单，不在这里填写 AskDodo Key。
+1. 打开全新的 DSH 试用实例。首次向导如显示 **Get started → Add API Key**，选择 **Set up later**（某些版本显示 **Configure later**）。这是 DeepSeek 官方表单，不在这里填写 AskDodo Key。
 2. 打开 **Plugins → Add plugin**，填写运行 DSH 的主机上本地包的绝对路径，例如 `/absolute/path/dsh-askdodo-0.2.2.tgz`。
 3. 核对包名和版本，选择 **Install → Enable now**；在已安装插件中确认启用状态，并打开 Overview 阅读随包说明。若主机要求重启，先按提示重启。
 
